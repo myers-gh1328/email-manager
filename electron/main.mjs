@@ -113,7 +113,9 @@ async function boot() {
   }
 }
 
-app.whenReady().then(boot);
+app.once('ready', () => {
+  void boot();
+});
 
 app.on('window-all-closed', () => {
   app.quit();
