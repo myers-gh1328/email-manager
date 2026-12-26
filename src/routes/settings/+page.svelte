@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
   import BusyOverlay from '$lib/BusyOverlay.svelte';
   import SearchSelect from '$lib/SearchSelect.svelte';
@@ -54,7 +55,7 @@
 
   function applySmtpPreset(provider: 'gmail' | 'fastmail' | 'outlook' | 'proton') {
     const current = { authMethod: smtpAuthMethod, host: smtpHost, port: smtpPort };
-    let next = current;
+    let next: typeof current;
     if (provider === 'gmail') {
       next = { authMethod: 'password', host: 'smtp.gmail.com', port: '465' };
     } else if (provider === 'fastmail') {
@@ -135,7 +136,7 @@
   }
 
   function appDataPageHref(page: number) {
-    const params = new URLSearchParams();
+    const params = new SvelteURLSearchParams();
     params.set('section', 'app-data');
     if (data.returnTo) params.set('returnTo', data.returnTo);
     if (data.courseTypesPage.search) params.set('appDataSearch', data.courseTypesPage.search);
