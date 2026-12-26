@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { repo } from './app';
 import { getMicrosoftSmtpAccessToken } from './microsoft-oauth';
 import { getSettings, getSmtpPassword } from './settings';
+import { isLoopbackHost } from '../shared/network';
 
 export async function sendEmail(to: string, subject: string, text: string) {
   const result = await sendOutboundEmail({ to, subject, text });
@@ -40,6 +41,12 @@ export async function sendOutboundEmail(input: OutboundEmailInput): Promise<Outb
     host: settings.smtpHost,
     port: Number(settings.smtpPort || 587),
     secure: Number(settings.smtpPort) === 465,
+    tls: {
+      rejectUnauthorized: !(
+        settings.smtpAllowSelfSignedCertificate &&
+        isLoopbackHost(settings.smtpHost)
+      )
+    },
     auth: await smtpAuth()
   });
 

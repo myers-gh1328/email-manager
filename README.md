@@ -209,6 +209,10 @@ For Proton Mail:
 4. For direct Proton SMTP, leave Reply Sync set to **No reply sync**. For a
    locally running Bridge, use the separate **Proton Bridge preset** under
    Reply Sync and the credentials shown by Bridge.
+5. To send through a locally running Bridge, use host `127.0.0.1`, port `1025`,
+   and turn on **Trust the local Bridge certificate**. The app honors that
+   option only for a loopback host; remote SMTP servers always require a trusted
+   certificate.
 
 For Outlook or Microsoft 365:
 
