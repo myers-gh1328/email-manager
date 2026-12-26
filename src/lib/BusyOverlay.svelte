@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { message = 'Working...' } = $props<{ message?: string }>();
+  let { message = 'Working...' }: { message?: string } = $props();
 </script>
 
 <div class="busy-overlay" role="status" aria-live="polite" aria-label={message}>

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { afterEach, test } from 'vitest';
+import { afterEach, expect, test } from 'vitest';
 import { jetstream, jetstreamManager } from '@nats-io/jetstream';
 import { connect } from '@nats-io/transport-node';
 import { runNatsSubscriber } from '../src/lib/server/external-events-nats';
@@ -106,4 +106,15 @@ test('replays offline events and continues after malformed input', async () => {
   secondStop.abort();
   await secondRun;
   await publisher.close();
+}, 30000);
+
+test('rejects without crashing when NATS denies the configured subject', async () => {
+  const url = await startServer();
+  const run = runNatsSubscriber({
+    enabled: true, provider: 'nats', url: url.replace('nats://', 'nats://importer:test@'),
+    subjects: ['example.events.not-permitted'], consumer, stream, importMode: 'review' as const
+  }, createTestRepository());
+
+  // An error left unhandled by the client would fail the whole test run.
+  await expect(run).rejects.toThrow();
 }, 30000);

@@ -31,6 +31,7 @@ export interface AppSettings {
   smtpFrom: string;
   smtpAuthMethod: string;
   smtpPasswordConfigured: boolean;
+  smtpAllowSelfSignedCertificate: boolean;
   microsoftTenantId: string;
   microsoftClientId: string;
   microsoftClientSecretConfigured: boolean;
@@ -74,6 +75,7 @@ export function getSettings(): AppSettings {
     smtpFrom: repo.getSetting('smtp.from'),
     smtpAuthMethod: repo.getSetting('smtp.authMethod') || 'password',
     smtpPasswordConfigured: Boolean(repo.getSetting('smtp.password')),
+    smtpAllowSelfSignedCertificate: smtpAllowsSelfSignedCertificate(),
     microsoftTenantId: repo.getSetting('microsoft.tenantId') || 'common',
     microsoftClientId: repo.getSetting('microsoft.clientId'),
     microsoftClientSecretConfigured: Boolean(repo.getSetting('microsoft.clientSecret')),
@@ -112,6 +114,12 @@ export function getSettings(): AppSettings {
       instructorPluralLabel: repo.getSetting('vocabulary.instructorPluralLabel') || defaultVocabulary.instructorPluralLabel
     })
   };
+}
+
+function smtpAllowsSelfSignedCertificate() {
+  const configured = repo.getSetting('smtp.allowSelfSignedCertificate');
+  if (configured) return configured === 'true';
+  return isLoopbackHost(repo.getSetting('smtp.host')) && repo.getSetting('smtp.port') === '1025';
 }
 
 function replySyncAllowsSelfSignedCertificate() {
@@ -170,6 +178,10 @@ export function normalizedPublicBaseUrl(value: FormDataEntryValue | null) {
 export function updateSmtpSettings(form: FormData) {
   set('smtp.host', form.get('smtpHost'));
   set('smtp.port', form.get('smtpPort') || '587');
+  set(
+    'smtp.allowSelfSignedCertificate',
+    checked(form, 'smtpAllowSelfSignedCertificate') && isLoopbackHost(formText(form.get('smtpHost')))
+  );
   set('smtp.user', form.get('smtpUser'));
   set('smtp.from', form.get('smtpFrom'));
   set('smtp.authMethod', form.get('smtpAuthMethod') || 'password');
