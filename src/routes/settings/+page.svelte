@@ -8,6 +8,7 @@
   let smtpAuthMethod = $state('');
   let smtpHost = $state('');
   let smtpPort = $state('');
+  let smtpAllowSelfSignedCertificate = $state(false);
   let smtpUser = $state('');
   let smtpFrom = $state('');
   let microsoftTenantId = $state('');
@@ -34,6 +35,7 @@
       smtpAuthMethod = data.settings.smtpAuthMethod;
       smtpHost = data.settings.smtpHost;
       smtpPort = data.settings.smtpPort;
+      smtpAllowSelfSignedCertificate = data.settings.smtpAllowSelfSignedCertificate;
       smtpUser = data.settings.smtpUser;
       smtpFrom = data.settings.smtpFrom;
       microsoftTenantId = data.settings.microsoftTenantId;
@@ -70,6 +72,7 @@
     smtpAuthMethod = next.authMethod;
     smtpHost = next.host;
     smtpPort = next.port;
+    smtpAllowSelfSignedCertificate = false;
     if (provider === 'proton') replySyncMode = 'disabled';
     if (provider === 'outlook') {
       microsoftTenantId ||= 'common';
@@ -401,6 +404,10 @@
           <span class="help-text">Usually 587. Use 465 only if your provider says to use SSL SMTP.</span>
         </label>
       </div>
+      <label class="check with-help">
+        <span><input name="smtpAllowSelfSignedCertificate" type="checkbox" bind:checked={smtpAllowSelfSignedCertificate} /> Trust the local Bridge certificate</span>
+        <small>Use only with Proton Bridge on localhost. Certificate verification remains required for remote SMTP servers.</small>
+      </label>
       <div class="split">
         <label>
           Username

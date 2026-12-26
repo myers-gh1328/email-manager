@@ -118,6 +118,7 @@ async function loadMailer(port: number) {
       smtpPort: String(port),
       smtpUser: 'instructor',
       smtpAuthMethod: 'password',
+      smtpAllowSelfSignedCertificate: false,
       smtpFrom: 'Dive Desk <instructor@example.com>',
       emailTestModeEnabled: false,
       emailSignature: '',

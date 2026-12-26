@@ -31,6 +31,7 @@ export function baseAppSettings(overrides: Partial<AppSettings> = {}): AppSettin
     aiBaseUrl: '',
     aiModel: '',
     aiApiKeyConfigured: false,
+    smtpAllowSelfSignedCertificate: false,
     replySyncHost: '',
     replySyncPort: '993',
     replySyncTls: true,

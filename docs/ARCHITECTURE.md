@@ -188,6 +188,11 @@ Accepted outbound messages should include an app-generated `Message-ID` in the
 SMTP payload and the communication row. Reply sync depends on that ID rather
 than provider-specific SMTP response IDs.
 
+Local Proton Mail Bridge is the only supported self-signed SMTP case. The
+setting is honored only for loopback hosts, with an existing `127.0.0.1:1025`
+configuration recognized during upgrade. Remote SMTP hosts must always retain
+certificate verification.
+
 Do not expose SMTP secrets to the browser. Do not log decrypted SMTP passwords. If adding diagnostics, report configuration status without printing secrets.
 
 Email test mode reroutes outbound messages to the configured safe recipient and records audit data. Automatic scheduled sends are paused while test mode is enabled. Preserve both behaviors when changing mail delivery.
