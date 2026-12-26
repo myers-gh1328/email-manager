@@ -105,6 +105,10 @@ test('replays offline events and continues after malformed input', async () => {
   await until(() => repo.getExternalEventIngestion('example', 'after-malformed')?.status === 'pending');
   secondStop.abort();
   await secondRun;
+
+  const statuses = ['before-start', 'while-offline', 'after-malformed']
+    .map((id) => repo.getExternalEventIngestion('example', id)?.status);
+  expect(statuses).toEqual(['pending', 'pending', 'pending']);
   await publisher.close();
 }, 30000);
 
