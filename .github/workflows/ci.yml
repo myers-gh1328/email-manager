@@ -41,10 +41,9 @@ jobs:
       - name: Generate coverage
         run: npm run test:coverage
 
-      # SonarCloud: commented out (owner, 2026-12-26). It rejects the scan with HTTP 403.
-      # - name: Sonar scan
-      #   uses: SonarSource/sonarqube-scan-action@v6
-      #   with:
-      #     args: -Dsonar.qualitygate.wait=true
-      #   env:
-      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: Sonar scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        with:
+          args: -Dsonar.qualitygate.wait=true
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
