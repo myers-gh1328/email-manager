@@ -22,16 +22,6 @@ interface NatsConnectOptions {
   pass?: string;
 }
 
-interface NatsMessage {
-  data: Uint8Array;
-}
-
-interface NatsConnection {
-  subscribe(subject: string): AsyncIterable<NatsMessage>;
-}
-
-type NatsConnect = (options: NatsConnectOptions) => Promise<NatsConnection>;
-
 let started = false;
 
 export function getExternalEventsConfig(env: NodeJS.ProcessEnv = process.env): ExternalEventsConfig {
