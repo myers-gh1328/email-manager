@@ -12,6 +12,13 @@ updates:
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: monthly-updates
+    ignore:
+      # typescript-eslint supports TypeScript below 6.1 only. Remove this once it supports 7.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+      # The Node types stay on the Node version that CI and release builds use (24).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

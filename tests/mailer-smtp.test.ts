@@ -108,6 +108,18 @@ describe('sendOutboundEmail over SMTP', () => {
     await expect(sendOutboundEmail({ to: 'maya@example.com', subject: 'Hi', text: 'Hello' })).rejects.toThrow();
     expect(smtp.mail.data).toBe('');
   });
+
+  test('refuses a malformed recipient instead of guessing an address from it', async () => {
+    const smtp = await startSmtpServer();
+    server = smtp.server;
+    const { sendOutboundEmail } = await loadMailer(smtp.port);
+
+    await expect(
+      sendOutboundEmail({ to: 'maya@example.com <other@example.net>', subject: 'Hi', text: 'Hello' })
+    ).rejects.toThrow();
+    expect(smtp.mail.recipients).toEqual([]);
+    expect(smtp.mail.data).toBe('');
+  });
 });
 
 async function loadMailer(port: number) {
