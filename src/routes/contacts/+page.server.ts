@@ -1,13 +1,13 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { errorText, required, text } from '$lib/server/form-utils';
-import { reportImageImportFailure } from '$lib/server/image-import-diagnostics';
-import { extractRosterFromImage } from '$lib/server/llm';
-import { loadContactsData } from '$lib/server/page-data';
-import { localReturnTo, returnAfterCreate } from '$lib/server/return-to';
-import { importContactRows, parseRosterCsv } from '$lib/server/roster-import';
-import { getSettings } from '$lib/server/settings';
-import { formatPhoneNumber } from '$lib/shared/phone';
+import { repo } from '#lib/server/app.js';
+import { errorText, required, text } from '#lib/server/form-utils.js';
+import { reportImageImportFailure } from '#lib/server/image-import-diagnostics.js';
+import { extractRosterFromImage } from '#lib/server/llm.js';
+import { loadContactsData } from '#lib/server/page-data.js';
+import { localReturnTo, returnAfterCreate } from '#lib/server/return-to.js';
+import { importContactRows, parseRosterCsv } from '#lib/server/roster-import.js';
+import { getSettings } from '#lib/server/settings.js';
+import { formatPhoneNumber } from '#lib/shared/phone.js';
 
 export const load = ({ url }) => ({
   ...loadContactsData({

@@ -1,10 +1,10 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { formText, text, required } from '$lib/server/form-utils';
-import { buildCampaignEmailPreviews, campaignEmailPreviewToken, hasMissingVariables } from '$lib/server/campaign-email';
-import { loadCampaignsData } from '$lib/server/page-data';
-import { localReturnTo } from '$lib/server/return-to';
-import { getSettings } from '$lib/server/settings';
+import { repo } from '#lib/server/app.js';
+import { formText, text, required } from '#lib/server/form-utils.js';
+import { buildCampaignEmailPreviews, campaignEmailPreviewToken, hasMissingVariables } from '#lib/server/campaign-email.js';
+import { loadCampaignsData } from '#lib/server/page-data.js';
+import { localReturnTo } from '#lib/server/return-to.js';
+import { getSettings } from '#lib/server/settings.js';
 
 export const load = ({ url }) => ({
   ...loadCampaignsData({

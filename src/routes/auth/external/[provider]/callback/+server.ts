@@ -1,12 +1,12 @@
 import { redirect } from '@sveltejs/kit';
-import { createSession, isAuthenticated } from '$lib/server/auth';
+import { createSession, isAuthenticated } from '#lib/server/auth.js';
 import {
   assertExternalSignOnIdentityMatches,
   consumeExternalSignOnRequest,
   exchangeExternalSignOnCode,
   isExternalSignOnProvider,
   linkExternalSignOnIdentity
-} from '$lib/server/external-sign-on';
+} from '#lib/server/external-sign-on.js';
 
 const externalSignOnErrorLocation = '/login?error=external';
 const linkedLocation = '/settings?section=security&externalSignOn=linked';

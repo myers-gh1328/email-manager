@@ -1,8 +1,9 @@
-import { redirect, type Handle } from '@sveltejs/kit';
-import { getAuthRedirect, hasAdminPassword, isAuthenticated } from '$lib/server/auth';
-import { startBackgroundScheduler } from '$lib/server/background';
-import { startExternalEventSubscriber } from '$lib/server/external-events-nats';
-import { applyOwnerAuth, deploymentOwnerAuth } from '$lib/server/owner-auth';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { getAuthRedirect, hasAdminPassword, isAuthenticated } from '#lib/server/auth.js';
+import { startBackgroundScheduler } from '#lib/server/background.js';
+import { startExternalEventSubscriber } from '#lib/server/external-events-nats.js';
+import { applyOwnerAuth, deploymentOwnerAuth } from '#lib/server/owner-auth.js';
 
 startBackgroundScheduler();
 startExternalEventSubscriber();

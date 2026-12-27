@@ -1,6 +1,6 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
-  import { formatDateTime, messageStatusLabel, replySummary } from '$lib/shared/format';
+  import { formatDateTime, messageStatusLabel, replySummary } from '#lib/shared/format.js';
 
   let { data } = $props();
 

@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { setAdminPassword, verifyAdminPassword } from '$lib/server/auth';
+import { repo } from '#lib/server/app.js';
+import { setAdminPassword, verifyAdminPassword } from '#lib/server/auth.js';
 import {
   allowExternalSignOnLink,
   clearExternalSignOnIdentity,
@@ -9,14 +9,14 @@ import {
   isExternalSignOnProvider,
   updateExternalSignOnProviderSettings,
   type ExternalSignOnProvider
-} from '$lib/server/external-sign-on';
-import { syncRepliesNow } from '$lib/server/reply-sync';
-import { errorText, formText, required, text } from '$lib/server/form-utils';
-import { testSmtpSettings } from '$lib/server/mailer';
-import { assertOutboundBatchAllowed } from '$lib/server/outbound-gate';
-import { OutboundGateError } from '$lib/server/outbound-errors';
-import { loadSettingsData } from '$lib/server/page-data';
-import { localReturnTo, returnAfterCreate } from '$lib/server/return-to';
+} from '#lib/server/external-sign-on.js';
+import { syncRepliesNow } from '#lib/server/reply-sync.js';
+import { errorText, formText, required, text } from '#lib/server/form-utils.js';
+import { testSmtpSettings } from '#lib/server/mailer.js';
+import { assertOutboundBatchAllowed } from '#lib/server/outbound-gate.js';
+import { OutboundGateError } from '#lib/server/outbound-errors.js';
+import { loadSettingsData } from '#lib/server/page-data.js';
+import { localReturnTo, returnAfterCreate } from '#lib/server/return-to.js';
 import {
   getSettings,
   updateAgentAccessSettings,
@@ -28,7 +28,7 @@ import {
   updateReplySyncSettings,
   updateSmtpSettings,
   updateVocabularySettings
-} from '$lib/server/settings';
+} from '#lib/server/settings.js';
 
 export const load = ({ url }) => {
   const data = loadSettingsData({

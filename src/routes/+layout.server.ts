@@ -1,4 +1,4 @@
-import { getSettings } from '$lib/server/settings';
+import { getSettings } from '#lib/server/settings.js';
 
 export const load = ({ locals }) => {
   return {

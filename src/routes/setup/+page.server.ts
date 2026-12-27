@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { createSession, hasAdminPassword, setAdminPassword } from '$lib/server/auth';
-import { formText } from '$lib/server/form-utils';
+import { createSession, hasAdminPassword, setAdminPassword } from '#lib/server/auth.js';
+import { formText } from '#lib/server/form-utils.js';
 
 export const actions = {
   default: async ({ request, cookies }) => {

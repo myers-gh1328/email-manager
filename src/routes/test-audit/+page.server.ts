@@ -1,5 +1,5 @@
-import { repo } from '$lib/server/app';
-import { getSettings } from '$lib/server/settings';
+import { repo } from '#lib/server/app.js';
+import { getSettings } from '#lib/server/settings.js';
 
 export const load = ({ url }) => {
   const settings = getSettings();

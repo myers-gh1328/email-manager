@@ -119,7 +119,7 @@ go through the normal AI extraction and import review path.
 ### PWA Updates
 
 `src/lib/pwa-updates.ts` integrates the shared PWA lifecycle package, and
-`src/service-worker.ts` accepts its explicit `SKIP_WAITING` activation message.
+`src/service-worker/index.ts` accepts its explicit `SKIP_WAITING` activation message.
 Keep SvelteKit auto-registration disabled so one lifecycle owner controls update
 state. Do not change this to automatic activation: the operator must choose
 Update before the worker takes control and reloads open tabs.

@@ -1,12 +1,12 @@
 <script lang="ts">
   import '../styles.css';
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
-  import BusyOverlay from '$lib/BusyOverlay.svelte';
-  import { initializePwaUpdates } from '$lib/pwa-updates';
-  import { navigationItems } from '$lib/shared/navigation';
+  import BusyOverlay from '#lib/BusyOverlay.svelte';
+  import { initializePwaUpdates } from '#lib/pwa-updates.js';
+  import { navigationItems } from '#lib/shared/navigation.js';
 
   let { data, children } = $props();
   let busy = $state(false);
@@ -38,7 +38,9 @@
     busy = false;
   }
 
-  afterNavigate(() => {
+  afterNavigate(({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     hideBusy();
     navOpen = false;
   });
@@ -92,10 +94,8 @@
           aria-label={navOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={navOpen}
           aria-controls="primary-nav"
-          onclick={() => (navOpen = !navOpen)}
-        >
-          <span aria-hidden="true"></span>
-        </button>
+          onclick={() => navOpen = !navOpen}
+        ><span aria-hidden="true"></span></button>
       </div>
       <nav id="primary-nav">
         {#each navItems as item}

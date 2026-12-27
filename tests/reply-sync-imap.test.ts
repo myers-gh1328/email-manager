@@ -24,7 +24,7 @@ const settings = vi.hoisted(() => ({
 }));
 
 vi.mock('imapflow', () => ({
-  ImapFlow: vi.fn(() => client)
+  ImapFlow: vi.fn(function () { return client; })
 }));
 
 vi.mock('mailparser', () => ({

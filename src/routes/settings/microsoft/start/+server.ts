@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { redirect } from '@sveltejs/kit';
-import { microsoftAuthorizeUrl } from '$lib/server/microsoft-oauth';
-import { getMicrosoftClientSecret, getSettings } from '$lib/server/settings';
+import { microsoftAuthorizeUrl } from '#lib/server/microsoft-oauth.js';
+import { getMicrosoftClientSecret, getSettings } from '#lib/server/settings.js';
 
 const stateCookie = 'scuba_email_ms_oauth_state';
 
@@ -18,5 +18,5 @@ export const GET = ({ cookies, url }) => {
     path: '/',
     maxAge: 10 * 60
   });
-  throw redirect(303, microsoftAuthorizeUrl({ origin: url.origin, state }));
+  throw redirect(303, microsoftAuthorizeUrl({ origin: url.origin, state }), { external: true });
 };

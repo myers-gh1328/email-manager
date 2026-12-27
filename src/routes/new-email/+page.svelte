@@ -1,11 +1,11 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
-  import BusyOverlay from '$lib/BusyOverlay.svelte';
-  import ContactMultiSelect from '$lib/ContactMultiSelect.svelte';
-  import SearchSelect from '$lib/SearchSelect.svelte';
-  import EmailBodyEditor from '$lib/EmailBodyEditor.svelte';
-  import { directEmailTokens, tokenFields } from '$lib/shared/template-fields';
+  import BusyOverlay from '#lib/BusyOverlay.svelte';
+  import ContactMultiSelect from '#lib/ContactMultiSelect.svelte';
+  import SearchSelect from '#lib/SearchSelect.svelte';
+  import EmailBodyEditor from '#lib/EmailBodyEditor.svelte';
+  import { directEmailTokens, tokenFields } from '#lib/shared/template-fields.js';
 
   let { data, form } = $props();
   let drafting = $state(false);

@@ -1,12 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { directEmailOperationId, directEmailPreviewToken, previewDirectEmail, sendDirectEmail } from '$lib/server/direct-email';
-import { errorText, formText, required, text } from '$lib/server/form-utils';
-import { suggestTemplate } from '$lib/server/llm';
-import { sendOutboundEmail } from '$lib/server/mailer';
-import { loadNewEmailData } from '$lib/server/page-data';
-import { localReturnTo } from '$lib/server/return-to';
-import { getSettings } from '$lib/server/settings';
+import { repo } from '#lib/server/app.js';
+import { directEmailOperationId, directEmailPreviewToken, previewDirectEmail, sendDirectEmail } from '#lib/server/direct-email.js';
+import { errorText, formText, required, text } from '#lib/server/form-utils.js';
+import { suggestTemplate } from '#lib/server/llm.js';
+import { sendOutboundEmail } from '#lib/server/mailer.js';
+import { loadNewEmailData } from '#lib/server/page-data.js';
+import { localReturnTo } from '#lib/server/return-to.js';
+import { getSettings } from '#lib/server/settings.js';
 
 export const load = ({ url }) =>
   loadNewEmailData({

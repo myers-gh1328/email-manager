@@ -6,7 +6,7 @@ Training Communications Studio is a local-first SvelteKit app for instructors an
 
 ## Stack
 
-- SvelteKit 2 / Svelte 5 / TypeScript
+- SvelteKit 3 / Svelte 5 / TypeScript
 - Node adapter
 - Built-in `node:sqlite` through `DatabaseSync`
 - Vitest for unit/integration tests

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
 	  import { enhance } from '$app/forms';
-	  import BusyOverlay from '$lib/BusyOverlay.svelte';
-	  import ContactMultiSelect from '$lib/ContactMultiSelect.svelte';
-	  import SearchSelect from '$lib/SearchSelect.svelte';
-	  import { formatClassSchedule, formatDateTime, purposeLabel, scheduledEmailSendSummary, scheduledEmailStatusLabel, timingLabel } from '$lib/shared/format';
+	  import BusyOverlay from '#lib/BusyOverlay.svelte';
+	  import ContactMultiSelect from '#lib/ContactMultiSelect.svelte';
+	  import SearchSelect from '#lib/SearchSelect.svelte';
+	  import { formatClassSchedule, formatDateTime, purposeLabel, scheduledEmailSendSummary, scheduledEmailStatusLabel, timingLabel } from '#lib/shared/format.js';
 
   let { data, form } = $props();
   let importingImage = $state(false);

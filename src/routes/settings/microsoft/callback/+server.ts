@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { errorText } from '$lib/server/form-utils';
-import { connectMicrosoftAccount } from '$lib/server/microsoft-oauth';
+import { errorText } from '#lib/server/form-utils.js';
+import { connectMicrosoftAccount } from '#lib/server/microsoft-oauth.js';
 
 const stateCookie = 'scuba_email_ms_oauth_state';
 

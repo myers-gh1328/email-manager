@@ -1,9 +1,9 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
 	  import { enhance } from '$app/forms';
-	  import BusyOverlay from '$lib/BusyOverlay.svelte';
-	  import EmailBodyEditor from '$lib/EmailBodyEditor.svelte';
-	  import { classTemplateTokens, tokenFields } from '$lib/shared/template-fields';
+	  import BusyOverlay from '#lib/BusyOverlay.svelte';
+	  import EmailBodyEditor from '#lib/EmailBodyEditor.svelte';
+	  import { classTemplateTokens, tokenFields } from '#lib/shared/template-fields.js';
 
 	  let { data, form } = $props();
 	  let drafting = $state(false);

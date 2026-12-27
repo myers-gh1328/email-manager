@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { parseTrustedOrigins } from '../svelte.config.js';
+import { parseTrustedOrigins } from '../trusted-origins.js';
 
 describe('SvelteKit trusted origins', () => {
   test('accepts a deployment-provided list of exact origins', () => {

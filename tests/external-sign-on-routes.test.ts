@@ -43,16 +43,16 @@ const settingsPageMocks = vi.hoisted(() => ({
   updateVocabularySettings: vi.fn()
 }));
 
-vi.mock('$lib/server/external-sign-on', () => externalSignOnMocks);
-vi.mock('$lib/server/auth', () => authMocks);
-vi.mock('$lib/server/page-data', () => ({ loadSettingsData: settingsPageMocks.loadSettingsData }));
-vi.mock('$lib/server/form-utils', () => ({
+vi.mock('#lib/server/external-sign-on.js', () => externalSignOnMocks);
+vi.mock('#lib/server/auth.js', () => authMocks);
+vi.mock('#lib/server/page-data.js', () => ({ loadSettingsData: settingsPageMocks.loadSettingsData }));
+vi.mock('#lib/server/form-utils.js', () => ({
   errorText: (error: unknown) => error instanceof Error ? error.message : 'Something went wrong.',
   formText: (value: FormDataEntryValue | null | string | boolean) => typeof value === 'string' || typeof value === 'boolean' ? String(value) : '',
   required: settingsPageMocks.required
 }));
-vi.mock('$lib/server/mailer', () => ({ testSmtpSettings: settingsPageMocks.testSmtpSettings }));
-vi.mock('$lib/server/settings', () => ({
+vi.mock('#lib/server/mailer.js', () => ({ testSmtpSettings: settingsPageMocks.testSmtpSettings }));
+vi.mock('#lib/server/settings.js', () => ({
   getSettings: settingsPageMocks.getSettings,
   updateAgentAccessSettings: settingsPageMocks.updateAgentAccessSettings,
   updateAgentPermissionSettings: settingsPageMocks.updateAgentPermissionSettings,

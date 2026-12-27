@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { syncDefaultCampaignsForClass } from '$lib/server/class-default-campaigns';
-import { errorText, formText, required, text } from '$lib/server/form-utils';
-import { loadClassesData } from '$lib/server/page-data';
-import { localReturnTo } from '$lib/server/return-to';
+import { repo } from '#lib/server/app.js';
+import { syncDefaultCampaignsForClass } from '#lib/server/class-default-campaigns.js';
+import { errorText, formText, required, text } from '#lib/server/form-utils.js';
+import { loadClassesData } from '#lib/server/page-data.js';
+import { localReturnTo } from '#lib/server/return-to.js';
 
 export const load = ({ url }) => {
   return {

@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { isAuthenticated } from '$lib/server/auth';
+import { isAuthenticated } from '#lib/server/auth.js';
 import {
   consumeExternalSignOnLinkAllowance,
   createExternalSignOnAuthorizationUrl,
@@ -7,7 +7,7 @@ import {
   pkceChallenge,
   randomUrlToken,
   storeExternalSignOnRequest
-} from '$lib/server/external-sign-on';
+} from '#lib/server/external-sign-on.js';
 
 const externalSignOnErrorLocation = '/login?error=external';
 
@@ -44,5 +44,5 @@ export const GET = async ({ cookies, params, url }) => {
     throw redirect(303, externalSignOnErrorLocation);
   }
 
-  throw redirect(303, authorizationUrl.toString());
+  throw redirect(303, authorizationUrl.toString(), { external: true });
 };
