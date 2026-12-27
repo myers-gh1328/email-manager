@@ -28,6 +28,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '24'
+          registry-url: https://npm.pkg.github.com
+          scope: '@myers-gh1328'
           cache: npm
 
       - name: Install dependencies
