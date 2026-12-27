@@ -94,7 +94,7 @@
 
   {#if data.action === 'session'}
     <div class="form-stack">
-      <form method="POST" action="?/createClassSession" class="panel-form" use:enhance>
+      <form method="POST" action="?/createClassSession" class="panel-form" {@attach enhance()}>
         <h3>Add class</h3>
         <SearchSelect
           name="courseTypeId"

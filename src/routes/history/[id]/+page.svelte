@@ -41,7 +41,7 @@
       </div>
       <div>
         <dt>Send status</dt>
-        <dd><span class:good={communication.status === 'accepted' || communication.status === 'sent'} class="pill">{messageStatusLabel(communication.status)}</span></dd>
+        <dd><span class={['pill', { good: communication.status === 'accepted' || communication.status === 'sent' }]}>{messageStatusLabel(communication.status)}</span></dd>
       </div>
       <div>
         <dt>Send attempts</dt>
@@ -107,7 +107,7 @@
           {:else}
             <div class="button-row compact">
               <a class="button-link" href={replyHref(reply)}>Reply</a>
-              <form method="POST" action="?/markReplyHandled" use:enhance>
+              <form method="POST" action="?/markReplyHandled" {@attach enhance()}>
                 <input name="replyId" type="hidden" value={reply.id} />
                 {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
                 <button class="secondary" type="submit">Mark handled</button>

@@ -66,7 +66,7 @@
     </div>
     {#if form?.message || data.actionMessage}<p class={form?.error ? 'error spaced' : 'success spaced'}>{form?.message || data.actionMessage}</p>{/if}
     <div class="action-row">
-      <a class:active={data.action === 'preview'} class="button-link" href={`/scheduled-emails?action=preview&returnTo=${encodeURIComponent(scheduledEmailReturnTo)}`}>Create scheduled email</a>
+      <a class={['button-link', { active: data.action === 'preview' }]} href={`/scheduled-emails?action=preview&returnTo=${encodeURIComponent(scheduledEmailReturnTo)}`}>Create scheduled email</a>
     </div>
     <form class="inline-filters" method="GET" action="/scheduled-emails">
       {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
@@ -79,7 +79,7 @@
     </form>
     <div class="segmented-control" aria-label="Filter scheduled emails">
       {#each statusFilters as filter}
-        <a class:active={scheduledEmailsStatus === filter.value} href={statusFilterHref(filter.value)}>{filter.label}</a>
+        <a class={{ active: scheduledEmailsStatus === filter.value }} href={statusFilterHref(filter.value)}>{filter.label}</a>
       {/each}
     </div>
     <p class="help-text">Showing {scheduledEmails.length} of {scheduledEmailsPage.total} scheduled emails.</p>
@@ -91,7 +91,7 @@
             <p>{scheduledEmail.courseName} · {scheduledEmail.templateName} · {formatDateTime(scheduledEmail.scheduledFor)}</p>
             <p>{scheduledEmailSendSummary(scheduledEmail)}</p>
           </div>
-          <span class:good={scheduledEmail.readyToSend} class="pill">{scheduledEmailStatusLabel(scheduledEmail.readyToSend)}</span>
+          <span class={['pill', { good: scheduledEmail.readyToSend }]}>{scheduledEmailStatusLabel(scheduledEmail.readyToSend)}</span>
         </article>
       {:else}
         <p class="empty">No scheduled emails yet.</p>
@@ -124,7 +124,7 @@
           </article>
         {/each}
       </div>
-      <form method="POST" action="?/createCampaign" class="panel-form spaced" use:enhance>
+      <form method="POST" action="?/createCampaign" class="panel-form spaced" {@attach enhance()}>
         <h3>Create scheduled email</h3>
         <input name="classSessionId" type="hidden" value={form.classSessionId} />
         <input name="templateId" type="hidden" value={form.templateId} />
@@ -142,7 +142,7 @@
   </div>
   <div class="form-stack">
     {#if data.action === 'preview'}
-      <form method="POST" action="?/previewCampaign" class="panel-form" use:enhance>
+      <form method="POST" action="?/previewCampaign" class="panel-form" {@attach enhance()}>
         <h3>Preview scheduled email</h3>
         <SearchSelect
           name="classSessionId"

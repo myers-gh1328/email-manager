@@ -164,7 +164,7 @@
     {#if sectionMatches('Profile and signature', ['identity instructor name email signature template'])}
     <details class="settings-section settings-panel" open={sectionOpen('profile')}>
       <summary>Profile and Signature</summary>
-    <form method="POST" action="?/updateProfile" class="panel-form" use:enhance>
+    <form method="POST" action="?/updateProfile" class="panel-form" {@attach enhance()}>
       <div>
         <p class="eyebrow">Identity</p>
         <h3>Profile and signature</h3>
@@ -187,7 +187,7 @@
     {#if sectionMatches('Email Sending', ['sending controls scheduled sending email test mode schedule automation'])}
     <details class="settings-section settings-panel" open={sectionOpen('email-sending')}>
       <summary>Email Sending</summary>
-    <form method="POST" action="?/updateDelivery" class="panel-form" use:enhance>
+    <form method="POST" action="?/updateDelivery" class="panel-form" {@attach enhance()}>
       <div>
         <p class="eyebrow">Sending</p>
         <h3>Sending controls</h3>
@@ -264,7 +264,7 @@
           <h3>Course types</h3>
           <div class="app-data-list">
             {#each data.courseTypes as course}
-              <form method="POST" action="?/updateCourse" class="inline-edit-form" use:enhance>
+              <form method="POST" action="?/updateCourse" class="inline-edit-form" {@attach enhance()}>
                 <input type="hidden" name="courseId" value={course.id} />
                 {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
                 {#if appDataSearch}<input type="hidden" name="appDataSearch" value={appDataSearch} />{/if}
@@ -276,7 +276,7 @@
             {/each}
             {#if data.courseTypes.length === 0}<p class="muted">No course types yet.</p>{/if}
           </div>
-          <form method="POST" action="?/createCourse" class="inline-edit-form add-row" use:enhance>
+          <form method="POST" action="?/createCourse" class="inline-edit-form add-row" {@attach enhance()}>
             {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
             {#if appDataSearch}<input type="hidden" name="appDataSearch" value={appDataSearch} />{/if}
             {#if currentAppDataPage > 1}<input type="hidden" name="appDataPage" value={currentAppDataPage} />{/if}
@@ -290,7 +290,7 @@
           <h3>Locations</h3>
           <div class="app-data-list">
             {#each data.locations as location}
-              <form method="POST" action="?/updateLocation" class="inline-edit-form" use:enhance>
+              <form method="POST" action="?/updateLocation" class="inline-edit-form" {@attach enhance()}>
                 <input type="hidden" name="locationId" value={location.id} />
                 {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
                 {#if appDataSearch}<input type="hidden" name="appDataSearch" value={appDataSearch} />{/if}
@@ -307,7 +307,7 @@
             {/each}
             {#if data.locations.length === 0}<p class="muted">No locations yet.</p>{/if}
           </div>
-          <form method="POST" action="?/createLocation" class="inline-edit-form add-row" use:enhance>
+          <form method="POST" action="?/createLocation" class="inline-edit-form add-row" {@attach enhance()}>
             {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
             {#if appDataSearch}<input type="hidden" name="appDataSearch" value={appDataSearch} />{/if}
             {#if currentAppDataPage > 1}<input type="hidden" name="appDataPage" value={currentAppDataPage} />{/if}
@@ -321,7 +321,7 @@
           <h3>Prep tasks</h3>
           <div class="app-data-list">
             {#each data.checklistItems as item}
-              <form method="POST" action="?/updateChecklistItem" class="inline-edit-form compact-row" use:enhance>
+              <form method="POST" action="?/updateChecklistItem" class="inline-edit-form compact-row" {@attach enhance()}>
                 <input type="hidden" name="itemId" value={item.id} />
                 {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
                 {#if appDataSearch}<input type="hidden" name="appDataSearch" value={appDataSearch} />{/if}
@@ -335,7 +335,7 @@
             {/each}
             {#if data.checklistItems.length === 0}<p class="muted">No prep tasks yet.</p>{/if}
           </div>
-          <form method="POST" action="?/createChecklistItem" class="inline-edit-form compact-row add-row" use:enhance>
+          <form method="POST" action="?/createChecklistItem" class="inline-edit-form compact-row add-row" {@attach enhance()}>
             {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
             {#if appDataSearch}<input type="hidden" name="appDataSearch" value={appDataSearch} />{/if}
             {#if currentAppDataPage > 1}<input type="hidden" name="appDataPage" value={currentAppDataPage} />{/if}
@@ -363,7 +363,7 @@
     {#if sectionMatches('SMTP and provider authentication', ['smtp email account provider authentication microsoft outlook gmail fastmail password test send'])}
     <details class="settings-section settings-panel wide" open={sectionOpen('smtp')}>
       <summary>SMTP and Provider Authentication</summary>
-    <form method="POST" action="?/updateSmtp" class="panel-form" use:enhance={() => preserveFormState('Saving SMTP settings...')}>
+    <form method="POST" action="?/updateSmtp" class="panel-form" {@attach enhance(() => preserveFormState('Saving SMTP settings...'))}>
       <div class="panel-title-row">
         <div>
           <p class="eyebrow">Email account</p>
@@ -465,7 +465,7 @@
     {#if sectionMatches('Remote Access', ['network public base url tunnel cloudflare tailscale proxy secure cookies'])}
     <details class="settings-section settings-panel" open={sectionOpen('remote-access')}>
       <summary>Remote Access</summary>
-    <form method="POST" action="?/updateRemoteAccess" class="panel-form" use:enhance>
+    <form method="POST" action="?/updateRemoteAccess" class="panel-form" {@attach enhance()}>
       <div>
         <p class="eyebrow">Network</p>
         <h3>Remote access</h3>
@@ -509,7 +509,7 @@
     {#if sectionMatches('Automation', ['optional tools ai endpoint model vision schedule automation local server'])}
     <details class="settings-section settings-panel" open={sectionOpen('automation')}>
       <summary>Automation</summary>
-    <form method="POST" action="?/updateAi" class="panel-form" use:enhance>
+    <form method="POST" action="?/updateAi" class="panel-form" {@attach enhance()}>
       <div>
         <p class="eyebrow">Optional tools</p>
         <h3>AI endpoint</h3>
@@ -541,7 +541,7 @@
     {#if sectionMatches('Reply Sync', ['imap inbox replies polling manual sync email replies'])}
     <details class="settings-section settings-panel" open={sectionOpen('reply-sync')}>
       <summary>Reply Sync</summary>
-      <form method="POST" action="?/updateReplySync" class="panel-form" use:enhance>
+      <form method="POST" action="?/updateReplySync" class="panel-form" {@attach enhance()}>
         <div>
           <p class="eyebrow">Replies</p>
           <h3>Show replies to sent email</h3>
@@ -619,7 +619,7 @@
     {#if sectionMatches('Agent Access', ['ai assistant claude code local tools mcp token confirmation'])}
       <details class="settings-section settings-panel" open={sectionOpen('agent-access')}>
         <summary>Agent Access</summary>
-        <form method="POST" action="?/updateAgentAccess" class="panel-form agent-access-form" use:enhance>
+        <form method="POST" action="?/updateAgentAccess" class="panel-form agent-access-form" {@attach enhance()}>
           <div>
             <p class="eyebrow">Local tools</p>
             <h3>Agent access</h3>
@@ -640,7 +640,7 @@
     {#if sectionMatches('Agent Permissions', ['view edit import prepare schedule send settings confirmation workflow risk'])}
       <details class="settings-section settings-panel wide" open={sectionOpen('agent-permissions')}>
         <summary>Agent Permissions</summary>
-        <form method="POST" action="?/updateAgentPermissions" class="panel-form agent-permissions-form" use:enhance>
+        <form method="POST" action="?/updateAgentPermissions" class="panel-form agent-permissions-form" {@attach enhance()}>
           <div>
             <p class="eyebrow">Local tools</p>
             <h3>Choose what agents can do</h3>
@@ -746,7 +746,7 @@
     {#if sectionMatches('Vocabulary', ['labels course class student instructor participant workshop terminology'])}
       <details class="settings-section settings-panel wide" open={sectionOpen('vocabulary')}>
         <summary>Vocabulary</summary>
-        <form method="POST" action="?/updateVocabulary" class="panel-form" use:enhance>
+        <form method="POST" action="?/updateVocabulary" class="panel-form" {@attach enhance()}>
           <div class="split">
             <label>Course type label<input name="courseTypeLabel" value={data.settings.vocabulary.courseTypeLabel} /></label>
             <label>Course types label<input name="courseTypePluralLabel" value={data.settings.vocabulary.courseTypePluralLabel} /></label>
@@ -771,7 +771,7 @@
     {#if sectionMatches('Security', ['change admin password app secret login credentials external sign-on sso google microsoft entra identity'])}
     <details class="settings-section settings-panel wide" open={sectionOpen('security')}>
       <summary>Security</summary>
-      <form method="POST" action="?/changePassword" class="panel-form" use:enhance>
+      <form method="POST" action="?/changePassword" class="panel-form" {@attach enhance()}>
         <div>
           <p class="eyebrow">Password login</p>
           <h3>Local admin password</h3>
@@ -790,7 +790,7 @@
         <button type="submit">Update password</button>
       </form>
 
-      <form method="POST" action="?/saveExternalSignOnProvider" class="panel-form external-sign-on-form" use:enhance>
+      <form method="POST" action="?/saveExternalSignOnProvider" class="panel-form external-sign-on-form" {@attach enhance()}>
         <div class="panel-title-row">
           <div>
             <p class="eyebrow">External sign-on</p>
@@ -882,7 +882,7 @@
       </form>
 
       {#if data.externalSignOn.enabled}
-        <form method="POST" action="?/removeExternalSignOn" class="panel-form" use:enhance>
+        <form method="POST" action="?/removeExternalSignOn" class="panel-form" {@attach enhance()}>
           <div>
             <p class="eyebrow">Linked account</p>
             <h3>Remove external sign-on</h3>
@@ -901,7 +901,7 @@
 
      {#if sectionMatches('Test SMTP', ['send test email smtp accepted provider'])}
      <section class="settings-section settings-panel visible-panel">
-       <form method="POST" action="?/testSmtp" class="panel-form" use:enhance={() => preserveFormState('Sending test email...')}>
+       <form method="POST" action="?/testSmtp" class="panel-form" {@attach enhance(() => preserveFormState('Sending test email...'))}>
          <div>
            <p class="eyebrow">SMTP test</p>
            <h3>Test SMTP</h3>

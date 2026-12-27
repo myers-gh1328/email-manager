@@ -69,9 +69,9 @@
       <p class={form?.error ? 'error spaced' : 'success spaced'}>{form?.message || data.actionMessage}</p>
     {/if}
     <div class="action-row">
-      <a class:active={data.action === 'add'} class="button-link" href={`/contacts?action=add&returnTo=${encodeURIComponent(contactsListReturnTo)}`}>Add contact</a>
-      <a class:active={data.action === 'import'} class="button-link" href={`/contacts?action=import&returnTo=${encodeURIComponent(contactsListReturnTo)}`}>Import contacts</a>
-      <a class:active={data.action === 'image'} class="button-link" href={`/contacts?action=image&returnTo=${encodeURIComponent(contactsListReturnTo)}`}>Import screenshot</a>
+      <a class={['button-link', { active: data.action === 'add' }]} href={`/contacts?action=add&returnTo=${encodeURIComponent(contactsListReturnTo)}`}>Add contact</a>
+      <a class={['button-link', { active: data.action === 'import' }]} href={`/contacts?action=import&returnTo=${encodeURIComponent(contactsListReturnTo)}`}>Import contacts</a>
+      <a class={['button-link', { active: data.action === 'image' }]} href={`/contacts?action=image&returnTo=${encodeURIComponent(contactsListReturnTo)}`}>Import screenshot</a>
     </div>
     <form class="inline-filters" method="GET" action="/contacts">
       {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
@@ -111,7 +111,7 @@
     {/if}
     <div class="form-stack task-stack">
       {#if data.action === 'add'}
-        <form method="POST" action="?/createContact" class="panel-form" use:enhance>
+        <form method="POST" action="?/createContact" class="panel-form" {@attach enhance()}>
           <h3>Add contact</h3>
           {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
           <div class="split">
@@ -130,7 +130,7 @@
       {/if}
 
       {#if data.action === 'import'}
-        <form method="POST" action="?/importCsv" class="panel-form" enctype="multipart/form-data" use:enhance>
+        <form method="POST" action="?/importCsv" class="panel-form" enctype="multipart/form-data" {@attach enhance()}>
           <h3>Import contacts</h3>
           {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
           {#if contactsSearch}<input name="search" type="hidden" value={contactsSearch} />{/if}
@@ -146,7 +146,7 @@
 
       {#if data.action === 'image' && data.settings.aiEnabled && data.settings.aiVisionEnabled}
           {#if importingImage}<BusyOverlay message="Importing screenshot..." />{/if}
-          <form method="POST" action="?action=image&/importImage" class="panel-form" enctype="multipart/form-data" data-local-busy use:enhance={showImageImportBusy}>
+          <form method="POST" action="?action=image&/importImage" class="panel-form" enctype="multipart/form-data" data-local-busy {@attach enhance(showImageImportBusy)}>
             <h3>Import screenshot</h3>
             {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
             {#if contactsSearch}<input name="search" type="hidden" value={contactsSearch} />{/if}
@@ -175,7 +175,7 @@
           </div>
         </div>
 
-        <form method="POST" action="?/updateContact" class="panel-form" use:enhance>
+        <form method="POST" action="?/updateContact" class="panel-form" {@attach enhance()}>
           {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
           {#if contactsSearch}<input name="search" type="hidden" value={contactsSearch} />{/if}
           {#if currentContactsPage > 1}<input name="page" type="hidden" value={currentContactsPage} />{/if}
@@ -233,7 +233,7 @@
                     <p class="error">Error: {communication.errorMessage}</p>
                   {/if}
                 </div>
-                <span class:good={communication.status === 'accepted' || communication.status === 'sent'} class="pill">
+                <span class={['pill', { good: communication.status === 'accepted' || communication.status === 'sent' }]}>
                   {messageStatusLabel(communication.status)}
                 </span>
               </article>
