@@ -122,7 +122,7 @@
       {#each filteredOptions as option}
         <button
           type="button"
-          class:selected={option.value === selectedValue}
+          class={{ selected: option.value === selectedValue }}
           role="option"
           aria-selected={option.value === selectedValue}
           onpointerdown={keepOptionAvailable}

@@ -53,7 +53,7 @@
     <dl class="detail-facts">
       <div>
         <dt>Send status</dt>
-        <dd><span class:good={data.campaign.readyToSend} class="pill">{scheduledEmailStatusLabel(data.campaign.readyToSend)}</span></dd>
+        <dd><span class={['pill', { good: data.campaign.readyToSend }]}>{scheduledEmailStatusLabel(data.campaign.readyToSend)}</span></dd>
       </div>
       <div>
         <dt>Class</dt>
@@ -82,7 +82,7 @@
         <button class="secondary" type="submit">Search</button>
       </form>
       <p class="help-text">Showing {data.recipients.length} of {data.recipientPage.total} recipients.</p>
-      <form method="POST" action="?/retrySelected" use:enhance>
+      <form method="POST" action="?/retrySelected" {@attach enhance()}>
         {#if data.returnTo}<input name="returnTo" value={data.returnTo} type="hidden" />{/if}
         {#if recipientSearch}<input name="search" type="hidden" value={recipientSearch} />{/if}
         {#if currentRecipientPage > 1}<input name="page" type="hidden" value={currentRecipientPage} />{/if}
@@ -107,7 +107,7 @@
                 {/if}
                 {#if recipient.delivery?.providerMessage}<p>{recipient.delivery.providerMessage}</p>{/if}
               </div>
-              <span class:good={recipient.status === 'sent'} class:warn={recipient.status === 'skipped' || recipient.status === 'needs_attention'} class="pill">{deliveryStatusLabel(recipient.status)}</span>
+              <span class={['pill', { good: recipient.status === 'sent', warn: recipient.status === 'skipped' || recipient.status === 'needs_attention' }]}>{deliveryStatusLabel(recipient.status)}</span>
             </div>
           </article>
         {:else}
@@ -136,7 +136,7 @@
   </div>
 
   <div class="form-stack">
-    <form method="POST" action="?/updateCampaign" class="panel-form" use:enhance>
+    <form method="POST" action="?/updateCampaign" class="panel-form" {@attach enhance()}>
       <h3>Edit schedule</h3>
       {#if data.returnTo}<input name="returnTo" value={data.returnTo} type="hidden" />{/if}
       {#if recipientSearch}<input name="search" type="hidden" value={recipientSearch} />{/if}

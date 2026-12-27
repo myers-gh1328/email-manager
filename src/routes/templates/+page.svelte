@@ -55,8 +55,8 @@
       </div>
     </div>
     <div class="action-row">
-      <a class:active={data.action === 'create'} class="button-link" href={`/templates?action=create&returnTo=${encodeURIComponent(templateListReturnTo)}`}>Create template</a>
-      <a class:active={data.action === 'ai'} class="button-link" href={`/templates?action=ai&returnTo=${encodeURIComponent(templateListReturnTo)}`}>AI draft</a>
+      <a class={['button-link', { active: data.action === 'create' }]} href={`/templates?action=create&returnTo=${encodeURIComponent(templateListReturnTo)}`}>Create template</a>
+      <a class={['button-link', { active: data.action === 'ai' }]} href={`/templates?action=ai&returnTo=${encodeURIComponent(templateListReturnTo)}`}>AI draft</a>
     </div>
     {#if form?.message || data.actionMessage}
       <p class={form?.message?.includes('cannot') ? 'error spaced' : 'success spaced'}>{form?.message || data.actionMessage}</p>
@@ -103,7 +103,7 @@
       {#if drafting}
         <BusyOverlay message="Drafting template..." />
       {/if}
-      <form method="POST" action="?/updateTemplate" class="panel-form" data-local-busy use:enhance={draftWithAi}>
+      <form method="POST" action="?/updateTemplate" class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
         <h3>Edit template</h3>
         {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
         {#if templatesSearch}<input name="search" type="hidden" value={templatesSearch} />{/if}
@@ -128,7 +128,7 @@
       {#if drafting}
         <BusyOverlay message="Drafting template..." />
       {/if}
-      <form method="POST" action="?/createTemplate" class="panel-form" data-local-busy use:enhance={draftWithAi}>
+      <form method="POST" action="?/createTemplate" class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
         <h3>Create template</h3>
         {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
         <label>Name<input name="name" placeholder="Welcome email" required /></label>
@@ -149,7 +149,7 @@
       {#if drafting}
         <BusyOverlay message="Drafting template..." />
       {/if}
-      <form method="POST" action="?action=ai&/aiDraft" class="panel-form" data-local-busy use:enhance={draftWithAi}>
+      <form method="POST" action="?action=ai&/aiDraft" class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
         <h3>AI drafting</h3>
         <label>Prompt<textarea bind:value={aiPrompt} name="prompt" rows="3" placeholder="Write a friendly reminder for tomorrow's pool session."></textarea></label>
         <button type="submit" disabled={!data.settings.aiEnabled || drafting || !aiPrompt.trim()}>
@@ -159,7 +159,7 @@
         {#if form?.message}<p class="error">{form.message}</p>{/if}
       </form>
       {#if form?.draft}
-        <form method="POST" action={form.draft.templateId ? '?/updateTemplate' : '?/createTemplate'} class="panel-form draft-result" use:enhance={draftWithAi}>
+        <form method="POST" action={form.draft.templateId ? '?/updateTemplate' : '?/createTemplate'} class="panel-form draft-result" {@attach enhance(draftWithAi)}>
           <h3>Edit AI draft</h3>
           {#if form.draft.templateId}<input name="templateId" type="hidden" value={form.draft.templateId} />{/if}
           {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}

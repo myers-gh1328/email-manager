@@ -77,7 +77,7 @@
   {#if drafting}
     <BusyOverlay message="Drafting message..." />
   {/if}
-  <form method="POST" action="?/previewDirectEmail" class="panel-form" data-local-busy use:enhance={draftWithAi}>
+  <form method="POST" action="?/previewDirectEmail" class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
     <h3>Compose direct email</h3>
     <ContactMultiSelect contacts={data.contactOptions} {selectedContactIds} addHref={addContactHref} addLabel="Add contact" />
 

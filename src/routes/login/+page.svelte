@@ -16,7 +16,7 @@
         Continue with {data.externalSignOn.providerLabel}
       </a>
     {/if}
-    <form method="POST" class="stack" use:enhance>
+    <form method="POST" class="stack" {@attach enhance()}>
       <label>
         Admin password
         <input name="password" type="password" required autocomplete="current-password" />

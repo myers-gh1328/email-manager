@@ -82,7 +82,7 @@
 
 	{#if data.isAuthenticated}
   <div class="app-shell" data-theme={themeMode}>
-    <aside class="sidebar" class:open={navOpen}>
+    <aside class={['sidebar', { open: navOpen }]}>
       <div class="sidebar-heading">
         <div>
           <p class="eyebrow">Email operations</p>
@@ -99,7 +99,7 @@
       </div>
       <nav id="primary-nav">
         {#each navItems as item}
-          <a href={item.href} class:active={isActiveNav(item.href)} aria-current={isActiveNav(item.href) ? 'page' : undefined}>{item.label}</a>
+          <a href={item.href} class={{ active: isActiveNav(item.href) }} aria-current={isActiveNav(item.href) ? 'page' : undefined}>{item.label}</a>
         {/each}
       </nav>
       <div class="sidebar-actions">

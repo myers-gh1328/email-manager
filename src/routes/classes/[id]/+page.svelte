@@ -146,7 +146,7 @@
                 · {scheduledEmailSendSummary(campaign)}
               </p>
             </div>
-            <span class:good={campaign.readyToSend} class="pill">{scheduledEmailStatusLabel(campaign.readyToSend)}</span>
+            <span class={['pill', { good: campaign.readyToSend }]}>{scheduledEmailStatusLabel(campaign.readyToSend)}</span>
           </article>
         {:else}
           <p class="empty">No emails are scheduled for this class yet.</p>
@@ -183,7 +183,7 @@
         </label>
         <button class="secondary" type="submit">Search</button>
       </form>
-      <form method="POST" action="?/enrollContact" class="inline-filters enroll-student-form" use:enhance>
+      <form method="POST" action="?/enrollContact" class="inline-filters enroll-student-form" {@attach enhance()}>
         {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
         {#if rosterSearch}<input name="search" type="hidden" value={rosterSearch} />{/if}
         {#if currentRosterPage > 1}<input name="page" type="hidden" value={currentRosterPage} />{/if}
@@ -195,7 +195,7 @@
       <p class="help-text">Showing {data.roster.length} of {data.rosterPage.total} students.</p>
       <div class="list">
       {#each data.roster as contact}
-        {@const checklist = checklistForContact(contact.id)}
+        {const checklist = $derived(checklistForContact(contact.id))}
         <article class="row-card">
           <div>
             <strong>{contact.firstName} {contact.lastName}</strong>
@@ -204,7 +204,7 @@
               <div class="student-prep-items" aria-label={`Prep items for ${contact.firstName} ${contact.lastName}`}>
                 <p class="prep-label">Prep items</p>
                 {#each checklist as item}
-                  <form method="POST" action="?/toggleChecklistItem" use:enhance>
+                  <form method="POST" action="?/toggleChecklistItem" {@attach enhance()}>
                     {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
                     {#if rosterSearch}<input name="search" type="hidden" value={rosterSearch} />{/if}
                     {#if currentRosterPage > 1}<input name="page" type="hidden" value={currentRosterPage} />{/if}
@@ -214,7 +214,7 @@
                     <input name="itemScope" type="hidden" value={item.itemScope} />
                     <input name="itemId" type="hidden" value={item.itemId} />
                     <input name="completed" type="hidden" value={item.completed ? 'false' : 'true'} />
-                    <button class:good={item.completed} class="checklist-toggle" type="submit">
+                    <button class={['checklist-toggle', { good: item.completed }]} type="submit">
                       <span aria-hidden="true">{item.completed ? '✓' : '□'}</span>
                       {item.label}
                     </button>
@@ -223,7 +223,7 @@
               </div>
             {/if}
           </div>
-          <form method="POST" action="?/unenrollContact" use:enhance>
+          <form method="POST" action="?/unenrollContact" {@attach enhance()}>
             {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
             {#if rosterSearch}<input name="search" type="hidden" value={rosterSearch} />{/if}
             {#if currentRosterPage > 1}<input name="page" type="hidden" value={currentRosterPage} />{/if}
@@ -254,7 +254,7 @@
   </div>
 
   <div class="form-stack">
-    <form method="POST" action="?/updateClassSession" class="panel-form" use:enhance>
+    <form method="POST" action="?/updateClassSession" class="panel-form" {@attach enhance()}>
       <h3>Edit class</h3>
       {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
       {#if rosterSearch}<input name="search" type="hidden" value={rosterSearch} />{/if}
@@ -289,7 +289,7 @@
       <label>Notes<textarea name="notes" rows="3">{data.session.notes}</textarea></label>
       <button type="submit">Update class</button>
     </form>
-    <form method="POST" action="?/previewClassEmail" class="panel-form" use:enhance>
+    <form method="POST" action="?/previewClassEmail" class="panel-form" {@attach enhance()}>
       <h3>Create scheduled email</h3>
       {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
       {#if rosterSearch}<input name="search" type="hidden" value={rosterSearch} />{/if}
@@ -326,7 +326,7 @@
             </article>
           {/each}
         </div>
-        <form method="POST" action="?/scheduleClassEmail" class="inline-edit-form" use:enhance>
+        <form method="POST" action="?/scheduleClassEmail" class="inline-edit-form" {@attach enhance()}>
           {#if form?.returnTo}<input name="returnTo" type="hidden" value={form.returnTo} />{/if}
           {#if form?.search}<input name="search" type="hidden" value={form.search} />{/if}
           {#if form?.page}<input name="page" type="hidden" value={form.page} />{/if}
@@ -342,7 +342,7 @@
         </form>
       </section>
     {/if}
-    <form method="POST" action="?/importCsv" enctype="multipart/form-data" class="panel-form" use:enhance>
+    <form method="POST" action="?/importCsv" enctype="multipart/form-data" class="panel-form" {@attach enhance()}>
       <h3>Import CSV roster</h3>
       {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
       {#if rosterSearch}<input name="search" type="hidden" value={rosterSearch} />{/if}
@@ -354,7 +354,7 @@
       <button type="submit">Import CSV</button>
     </form>
     {#if aiImageImportReady}
-      <form method="POST" action="?/importImage" enctype="multipart/form-data" class="panel-form" data-local-busy use:enhance={showImageImportBusy}>
+      <form method="POST" action="?/importImage" enctype="multipart/form-data" class="panel-form" data-local-busy {@attach enhance(showImageImportBusy)}>
         <h3>Import roster photo</h3>
         {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
         {#if rosterSearch}<input name="search" type="hidden" value={rosterSearch} />{/if}

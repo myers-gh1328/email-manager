@@ -125,7 +125,7 @@ describe('operator visibility contract', () => {
     expect(dashboard).toContain('dashboardReturnTo');
     expect(dashboard).toContain('href={`/scheduled-emails/${campaign.id}?returnTo=${encodeURIComponent(dashboardReturnTo)}`}');
     expect(dashboard).not.toContain('scheduledEmailStatusLabel(campaign.readyToSend)');
-    expect(dashboard).not.toContain('class:good={campaign.readyToSend}');
+    expect(dashboard).not.toContain('{ good: campaign.readyToSend }');
     expect(dashboard).not.toContain('campaign.approved');
     expect(pageData).not.toContain('campaign.approved');
     expect(pageData).toContain('isReadyToSend(campaign)');
@@ -491,13 +491,13 @@ describe('operator visibility contract', () => {
     expect(scheduledEmailDetailServer).toContain("returnTo: localReturnTo(url.searchParams.get('returnTo') ?? '')");
     expect(scheduledEmailDetail).toContain('Ready to send');
     expect(scheduledEmails).toContain('scheduledEmailStatusLabel(scheduledEmail.readyToSend)');
-    expect(scheduledEmails).toContain('class:good={scheduledEmail.readyToSend}');
+    expect(scheduledEmails).toContain('{ good: scheduledEmail.readyToSend }');
     expect(scheduledEmails).toContain('scheduledEmailSendSummary(scheduledEmail)');
     expect(scheduledEmails).not.toContain('scheduledEmailDeliverySummary(scheduledEmail)');
     expect(scheduledEmailDetail).toContain('scheduledEmailStatusLabel(data.campaign.readyToSend)');
-    expect(scheduledEmailDetail).toContain('class:good={data.campaign.readyToSend}');
+    expect(scheduledEmailDetail).toContain('{ good: data.campaign.readyToSend }');
     expect(classDetail).toContain('scheduledEmailStatusLabel(campaign.readyToSend)');
-    expect(classDetail).toContain('class:good={campaign.readyToSend}');
+    expect(classDetail).toContain('{ good: campaign.readyToSend }');
     expect(scheduledEmails).not.toContain('campaign.approved');
     expect(scheduledEmailDetail).not.toContain('data.campaign.approved');
     expect(classDetail).not.toContain('campaign.approved');

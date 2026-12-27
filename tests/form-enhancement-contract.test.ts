@@ -8,7 +8,7 @@ describe('form enhancement contract', () => {
       .flatMap((path) => {
         const content = readFileSync(path, 'utf8');
         return [...content.matchAll(/<form method="POST"(?<attrs>[^>]*)>/g)]
-          .filter((match) => !match.groups?.attrs.includes('use:enhance'))
+          .filter((match) => !match.groups?.attrs.includes('{@attach enhance('))
           .map((match) => `${path}:${lineNumber(content, match.index ?? 0)}`);
       });
 

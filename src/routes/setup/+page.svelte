@@ -8,7 +8,7 @@
   <section class="auth-panel">
     <p class="eyebrow">First run</p>
     <h1>Secure your training communications app</h1>
-    <form method="POST" class="stack" use:enhance>
+    <form method="POST" class="stack" {@attach enhance()}>
       <label>
         Admin password
         <input name="password" type="password" minlength="10" required autocomplete="new-password" />

@@ -127,7 +127,7 @@
         <span class="filter-label">Type</span>
         <div class="segmented-control" aria-label="Filter email type">
           {#each typeFilters as filter}
-            <a class:active={historyType === filter.value} href={typeFilterHref(filter.value)}>{filter.label}</a>
+            <a class={{ active: historyType === filter.value }} href={typeFilterHref(filter.value)}>{filter.label}</a>
           {/each}
         </div>
       </div>
@@ -135,7 +135,7 @@
         <span class="filter-label">Send status</span>
         <div class="segmented-control" aria-label="Filter email send status">
           {#each statusFilters as filter}
-            <a class:active={historyStatus === filter.value} href={statusFilterHref(filter.value)}>{filter.label}</a>
+            <a class={{ active: historyStatus === filter.value }} href={statusFilterHref(filter.value)}>{filter.label}</a>
           {/each}
         </div>
       </div>
@@ -143,7 +143,7 @@
         <span class="filter-label">Replies</span>
         <div class="segmented-control" aria-label="Filter email history">
           {#each replyFilters as filter}
-            <a class:active={historyReplyStatus === filter.value} href={replyFilterHref(filter.value)}>{filter.label}</a>
+            <a class={{ active: historyReplyStatus === filter.value }} href={replyFilterHref(filter.value)}>{filter.label}</a>
           {/each}
         </div>
       </div>
@@ -189,12 +189,12 @@
           <dl class="history-facts">
             <div>
               <dt>Send status</dt>
-              <dd><span class:good={communication.status === 'accepted' || communication.status === 'sent'} class="pill">{messageStatusLabel(communication.status)}</span></dd>
+              <dd><span class={['pill', { good: communication.status === 'accepted' || communication.status === 'sent' }]}>{messageStatusLabel(communication.status)}</span></dd>
             </div>
             <div>
               <dt>Replies</dt>
               <dd>
-                <span class:good={communication.replyCount && !communication.unhandledReplyCount} class:warn={communication.unhandledReplyCount} class="pill">
+                <span class={['pill', { good: communication.replyCount && !communication.unhandledReplyCount, warn: communication.unhandledReplyCount }]}>
                   {replySummary({ replyCount: communication.replyCount, unhandledReplyCount: communication.unhandledReplyCount })}
                 </span>
               </dd>
@@ -203,7 +203,7 @@
               <div>
                 <dt>Attempts</dt>
                 <dd>
-                  <span class:warn={communication.failedAttemptCount > 0} class:good={communication.failedAttemptCount === 0} class="pill">
+                  <span class={['pill', { warn: communication.failedAttemptCount > 0, good: communication.failedAttemptCount === 0 }]}>
                     {communication.failedAttemptCount > 0
                       ? `${communication.failedAttemptCount} failed / ${communication.deliveryAttemptCount} total`
                       : `${communication.deliveryAttemptCount} total`}
