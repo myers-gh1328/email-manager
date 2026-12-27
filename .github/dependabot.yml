@@ -1,29 +1,18 @@
+# One pull request per month with every update (aegir-infra docs/standards/repository-rules.md).
 version: 2
+
+multi-ecosystem-groups:
+  monthly-updates:
+    schedule:
+      interval: monthly
+
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    groups:
-      npm-runtime-minor-patch:
-        dependency-type: production
-        update-types:
-          - minor
-          - patch
-      npm-development-minor-patch:
-        dependency-type: development
-        update-types:
-          - minor
-          - patch
+    patterns: ["*"]
+    multi-ecosystem-group: monthly-updates
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    groups:
-      github-actions-minor-patch:
-        update-types:
-          - minor
-          - patch
+    patterns: ["*"]
+    multi-ecosystem-group: monthly-updates
