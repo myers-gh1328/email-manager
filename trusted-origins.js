@@ -1,6 +1,4 @@
-import adapter from '@sveltejs/adapter-node';
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-
+/** Origins, besides our own, that may submit forms (SCUBA_EMAIL_TRUSTED_ORIGINS). */
 export function parseTrustedOrigins(value = '') {
   const origins = value
     .split(',')
@@ -24,18 +22,3 @@ export function parseTrustedOrigins(value = '') {
     });
   return [...new Set(origins)];
 }
-
-const config = {
-  preprocess: vitePreprocess(),
-  kit: {
-    adapter: adapter({ out: process.env.SCUBA_BUILD_OUT ?? 'build' }),
-    csrf: {
-      trustedOrigins: parseTrustedOrigins(process.env.SCUBA_EMAIL_TRUSTED_ORIGINS)
-    },
-    serviceWorker: {
-      register: false
-    }
-  }
-};
-
-export default config;

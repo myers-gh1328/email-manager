@@ -96,8 +96,16 @@ Install dependencies and start the development server:
 
 Source builds need `NODE_AUTH_TOKEN` set to a GitHub token with `read:packages`
 permission. GitHub's npm registry requires authentication even for public
-packages. Keep the token outside this repository. Desktop installers do not
-need a package-registry token.
+packages. Desktop installers do not need a package-registry token. Once per
+computer, tell npm to use that variable (the single quotes keep the token itself
+out of the file):
+
+```bash
+npm config set --location=user '//npm.pkg.github.com/:_authToken' '${NODE_AUTH_TOKEN}'
+```
+
+Do not add this line to the repository's `.npmrc`: Dependabot would send it
+instead of its own sign-in, and its updates would fail.
 
 ```bash
 npm install

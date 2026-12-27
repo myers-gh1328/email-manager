@@ -1,7 +1,7 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
-  import { formatDateTime, messageStatusLabel } from '$lib/shared/format';
+  import { formatDateTime, messageStatusLabel } from '#lib/shared/format.js';
 
   let { data } = $props();
   let communication = $derived(data.communication);

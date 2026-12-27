@@ -1,7 +1,7 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
-  import { deliveryStatusLabel, scheduledEmailStatusLabel } from '$lib/shared/format';
+  import { deliveryStatusLabel, scheduledEmailStatusLabel } from '#lib/shared/format.js';
 
   let { data, form } = $props();
   const retryableStatuses = ['failed', 'retry_scheduled', 'needs_attention'];

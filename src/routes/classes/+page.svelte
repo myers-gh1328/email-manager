@@ -1,7 +1,7 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
-  import SearchSelect from '$lib/SearchSelect.svelte';
+  import SearchSelect from '#lib/SearchSelect.svelte';
 
   let { data, form } = $props();
   let newClassStartsOn = $state('');

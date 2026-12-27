@@ -1,8 +1,8 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
-  import SearchSelect from '$lib/SearchSelect.svelte';
-  import { scheduledEmailSendSummary, scheduledEmailStatusLabel } from '$lib/shared/format';
+  import SearchSelect from '#lib/SearchSelect.svelte';
+  import { scheduledEmailSendSummary, scheduledEmailStatusLabel } from '#lib/shared/format.js';
 
   let { data, form } = $props();
   let classOptions = $derived(data.classSessionOptions);

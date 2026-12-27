@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { clearLoginFailures, createSession, loginThrottleStatus, recordLoginFailure, verifyAdminPassword } from '$lib/server/auth';
-import { getExternalSignOnStatus } from '$lib/server/external-sign-on';
-import { formText } from '$lib/server/form-utils';
+import { clearLoginFailures, createSession, loginThrottleStatus, recordLoginFailure, verifyAdminPassword } from '#lib/server/auth.js';
+import { getExternalSignOnStatus } from '#lib/server/external-sign-on.js';
+import { formText } from '#lib/server/form-utils.js';
 
 export const load = ({ url }) => ({
   externalSignOn: getExternalSignOnStatus(),

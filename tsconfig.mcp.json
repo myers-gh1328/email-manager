@@ -5,12 +5,15 @@
     "checkJs": false,
     "declaration": false,
     "module": "CommonJS",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "noEmit": false,
     "outDir": "build-mcp",
     "rootDir": ".",
-    "types": ["node"],
-    "verbatimModuleSyntax": false
+    "types": [
+      "node"
+    ],
+    "verbatimModuleSyntax": false,
+    "allowImportingTsExtensions": false
   },
   "include": [
     "src/mcp/**/*.ts",
@@ -24,5 +27,8 @@
     "src/lib/server/settings.ts",
     "src/lib/shared/theme.ts"
   ],
-  "exclude": ["src/**/*.svelte", "tests/**"]
+  "exclude": [
+    "src/**/*.svelte",
+    "tests/**"
+  ]
 }

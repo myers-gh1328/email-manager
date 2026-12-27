@@ -1,5 +1,5 @@
-import { loadCommunicationsData } from '$lib/server/page-data';
-import { localReturnTo } from '$lib/server/return-to';
+import { loadCommunicationsData } from '#lib/server/page-data.js';
+import { localReturnTo } from '#lib/server/return-to.js';
 
 export const load = ({ url }) => ({
   ...loadCommunicationsData({

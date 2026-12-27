@@ -13,4 +13,4 @@ async function connectServer() {
   }
 }
 
-connectServer();
+void connectServer();

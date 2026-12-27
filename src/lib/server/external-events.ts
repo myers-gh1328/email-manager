@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { AppRepository, ContactInput } from './repository';
-import { formatPhoneNumber } from '$lib/shared/phone';
+import { formatPhoneNumber } from '../shared/phone';
 
 export type ExternalEventType = 'contact.upsert' | 'class.upsert' | 'class_user.upsert';
 export type ExternalEventStatus = 'applied' | 'invalid' | 'unsupported' | 'skipped' | 'pending';

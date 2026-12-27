@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatDateTime } from '$lib/shared/format';
+  import { formatDateTime } from '#lib/shared/format.js';
 
   let { data } = $props();
   let dashboardReturnTo = $derived('/');

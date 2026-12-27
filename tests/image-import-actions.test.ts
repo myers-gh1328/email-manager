@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 const extractRosterFromImage = vi.fn();
 const importContactRows = vi.fn();
 
-vi.mock('$lib/server/app', () => ({ repo: {} }));
-vi.mock('$lib/server/settings', () => ({
+vi.mock('#lib/server/app.js', () => ({ repo: {} }));
+vi.mock('#lib/server/settings.js', () => ({
   getSettings: () => ({ aiEnabled: true, aiVisionEnabled: true, aiEndpointConfigured: true })
 }));
-vi.mock('$lib/server/llm', () => ({ extractRosterFromImage }));
-vi.mock('$lib/server/roster-import', () => ({
+vi.mock('#lib/server/llm.js', () => ({ extractRosterFromImage }));
+vi.mock('#lib/server/roster-import.js', () => ({
   importContactRows,
   parseRosterCsv: vi.fn()
 }));

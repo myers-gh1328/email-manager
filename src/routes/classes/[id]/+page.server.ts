@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { syncDefaultCampaignsForClass } from '$lib/server/class-default-campaigns';
-import { required, text } from '$lib/server/form-utils';
+import { repo } from '#lib/server/app.js';
+import { syncDefaultCampaignsForClass } from '#lib/server/class-default-campaigns.js';
+import { required, text } from '#lib/server/form-utils.js';
 import {
   loadContactOptions,
   loadCourseTypeOptions,
@@ -9,18 +9,18 @@ import {
   loadTemplateOptions,
   withReadyToSend,
   withVisibleScheduledEmailsPage
-} from '$lib/server/page-data';
+} from '#lib/server/page-data.js';
 import {
   buildCampaignEmailPreviews,
   campaignEmailPreviewToken,
   hasMissingVariables,
   scheduledForFromClassOffset
-} from '$lib/server/campaign-email';
-import { extractRosterFromImage } from '$lib/server/llm';
-import { reportImageImportFailure } from '$lib/server/image-import-diagnostics';
-import { importRosterRows, parseRosterCsv } from '$lib/server/roster-import';
-import { localReturnTo } from '$lib/server/return-to';
-import { getSettings } from '$lib/server/settings';
+} from '#lib/server/campaign-email.js';
+import { extractRosterFromImage } from '#lib/server/llm.js';
+import { reportImageImportFailure } from '#lib/server/image-import-diagnostics.js';
+import { importRosterRows, parseRosterCsv } from '#lib/server/roster-import.js';
+import { localReturnTo } from '#lib/server/return-to.js';
+import { getSettings } from '#lib/server/settings.js';
 
 export const load = ({ params, url }) => {
   const page = Math.max(Number(url.searchParams.get('page') ?? '1'), 1);

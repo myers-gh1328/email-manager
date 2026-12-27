@@ -1,11 +1,10 @@
-import { json } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { formatLocationOption } from '$lib/server/page-data';
+import { repo } from '#lib/server/app.js';
+import { formatLocationOption } from '#lib/server/page-data.js';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = ({ url }) => {
   const search = url.searchParams.get('q') ?? '';
-  return json({
+  return Response.json({
     options: repo.listLocationsPage({ search, limit: 25 }).items.map(formatLocationOption)
   });
 };

@@ -1,16 +1,16 @@
-/// <reference types="@sveltejs/kit" />
-
-import { build, files, version } from '$service-worker';
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
+import { self } from '$app/service-worker';
 import { installPwaUpdateHandler } from '@myers-gh1328/pwa-lifecycle';
 
 const cacheName = `training-communications-studio-${version}`;
-const cachedAssets = [...build, ...files];
-const workerScope = globalThis as ServiceWorkerGlobalScope;
-const cachedAssetPaths = new Set(cachedAssets.map((asset) => new URL(asset, workerScope.location.origin).pathname));
+// The manifest lists paths relative to the app's base, which is where this worker is served from.
+const cachedAssets = [...immutable, ...assets].map(({ path }) => new URL(path, self.location.href).pathname);
+const cachedAssetPaths = new Set(cachedAssets);
 
-installPwaUpdateHandler(workerScope);
+installPwaUpdateHandler(self);
 
-globalThis.addEventListener('install', (event) => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(cacheName).then((cache) => {
       return cache.addAll(cachedAssets);
@@ -18,7 +18,7 @@ globalThis.addEventListener('install', (event) => {
   );
 });
 
-globalThis.addEventListener('activate', (event) => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(keys.filter((key) => key !== cacheName).map((key) => caches.delete(key)));
@@ -26,7 +26,7 @@ globalThis.addEventListener('activate', (event) => {
   );
 });
 
-globalThis.addEventListener('fetch', (event) => {
+self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
 

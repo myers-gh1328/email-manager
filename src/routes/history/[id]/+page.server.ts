@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { formText, required } from '$lib/server/form-utils';
-import { localReturnTo } from '$lib/server/return-to';
+import { repo } from '#lib/server/app.js';
+import { formText, required } from '#lib/server/form-utils.js';
+import { localReturnTo } from '#lib/server/return-to.js';
 
 export const load = ({ params, url }) => ({
   communication: repo.getCommunication(params.id),

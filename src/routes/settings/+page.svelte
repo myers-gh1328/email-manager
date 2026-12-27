@@ -1,7 +1,7 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
-  import BusyOverlay from '$lib/BusyOverlay.svelte';
+  import BusyOverlay from '#lib/BusyOverlay.svelte';
 
   let { data, form } = $props();
   let busyMessage = $state('');

@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { errorText, formText, required } from '$lib/server/form-utils';
-import { suggestTemplate } from '$lib/server/llm';
-import { loadTemplatesData } from '$lib/server/page-data';
-import { localReturnTo, returnAfterCreate } from '$lib/server/return-to';
+import { repo } from '#lib/server/app.js';
+import { errorText, formText, required } from '#lib/server/form-utils.js';
+import { suggestTemplate } from '#lib/server/llm.js';
+import { loadTemplatesData } from '#lib/server/page-data.js';
+import { localReturnTo, returnAfterCreate } from '#lib/server/return-to.js';
 
 export const load = ({ url }) => {
   const data = loadTemplatesData({

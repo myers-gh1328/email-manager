@@ -1,10 +1,10 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { repo } from '$lib/server/app';
-import { errorText, formText, required } from '$lib/server/form-utils';
-import { buildCampaignEmailPreviews, hasMissingVariables, normalizeDateTimeLocal } from '$lib/server/campaign-email';
-import { withReadyToSend } from '$lib/server/page-data';
-import { localReturnTo } from '$lib/server/return-to';
-import { getSettings } from '$lib/server/settings';
+import { repo } from '#lib/server/app.js';
+import { errorText, formText, required } from '#lib/server/form-utils.js';
+import { buildCampaignEmailPreviews, hasMissingVariables, normalizeDateTimeLocal } from '#lib/server/campaign-email.js';
+import { withReadyToSend } from '#lib/server/page-data.js';
+import { localReturnTo } from '#lib/server/return-to.js';
+import { getSettings } from '#lib/server/settings.js';
 
 export const load = ({ params, url }) => {
   const page = Math.max(Number(url.searchParams.get('page') ?? '1'), 1);
