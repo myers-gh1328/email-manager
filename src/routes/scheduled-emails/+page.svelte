@@ -1,6 +1,7 @@
 <script lang="ts">
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { enhance } from '$app/forms';
+  import EmailPreview from '#lib/EmailPreview.svelte';
   import SearchSelect from '#lib/SearchSelect.svelte';
   import { scheduledEmailSendSummary, scheduledEmailStatusLabel } from '#lib/shared/format.js';
 
@@ -114,15 +115,7 @@
       <div class="preview-list">
         <h3>Scheduled email preview</h3>
         <p class="body-copy">Will create one scheduled email for the selected class. Each student gets their own message.</p>
-        {#each form.previews as preview}
-          <article>
-            <strong>{preview.contact.firstName} {preview.contact.lastName}</strong>
-            <p>{preview.subject}</p>
-            <pre>{preview.body}</pre>
-            {#if preview.missing.length}<p class="error">Missing template fields: {preview.missing.join(', ')}</p>{/if}
-            {#if preview.skipped}<p class="error">Skipped because: {preview.reason}</p>{/if}
-          </article>
-        {/each}
+        <EmailPreview previews={form.previews} signature={data.settings.emailSignature} />
       </div>
       <form method="POST" action="?/createCampaign" class="panel-form spaced" {@attach enhance()}>
         <h3>Create scheduled email</h3>

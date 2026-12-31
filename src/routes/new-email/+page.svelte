@@ -3,8 +3,10 @@
   import { enhance } from '$app/forms';
   import BusyOverlay from '#lib/BusyOverlay.svelte';
   import ContactMultiSelect from '#lib/ContactMultiSelect.svelte';
+  import EmailPreview from '#lib/EmailPreview.svelte';
   import SearchSelect from '#lib/SearchSelect.svelte';
   import EmailBodyEditor from '#lib/EmailBodyEditor.svelte';
+  import { savedLinkFields } from '#lib/shared/saved-links.js';
   import { directEmailTokens, tokenFields } from '#lib/shared/template-fields.js';
 
   let { data, form } = $props();
@@ -20,7 +22,7 @@
   let newEmailWorkflowReturnTo = $derived(composeWorkflowReturnTo());
   let addContactHref = $derived(`/contacts?action=add&returnTo=${encodeURIComponent(newEmailWorkflowReturnTo)}`);
   let addTemplateHref = $derived(`/templates?action=create&returnTo=${encodeURIComponent(newEmailWorkflowReturnTo)}`);
-  const variableFields = tokenFields(directEmailTokens);
+  let variableFields = $derived([...tokenFields(directEmailTokens), ...savedLinkFields(data.settings.savedLinks)]);
 
   function draftWithAi({ submitter }: { submitter: HTMLElement | null }) {
     const isAiSubmit = submitter instanceof HTMLButtonElement && submitter.formAction.includes('/aiDraftDirectEmail');
@@ -62,14 +64,7 @@
     {#if form?.previews}
       <div class="preview-list">
         <h3>Email preview</h3>
-        {#each form.previews as preview}
-          <article>
-            <strong>{preview.contact.firstName} {preview.contact.lastName}</strong>
-            <p>{preview.subject}</p>
-            <pre>{preview.body}</pre>
-            {#if preview.missing.length}<p class="error">Missing template fields: {preview.missing.join(', ')}</p>{/if}
-          </article>
-        {/each}
+        <EmailPreview previews={form.previews} signature={data.settings.emailSignature} />
       </div>
     {/if}
   </div>

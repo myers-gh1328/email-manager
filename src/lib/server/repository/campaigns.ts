@@ -151,6 +151,46 @@ export function listReadyScheduledEmailsDue(db: DatabaseSync, nowIso: string, in
     .map(mapCampaign);
 }
 
+/**
+ * Ready emails that use a link placeholder and still have someone to send to: an unsent
+ * delivery, or a student who will get one under the same rule as `ensurePendingDeliveries`.
+ */
+export function listUnsentReadyScheduledEmailsWithLinks(db: DatabaseSync) {
+  return db
+    .prepare(
+      `select c.id, c.name, c.scheduled_for, t.subject, t.body
+       from campaigns c
+       join templates t on t.id = c.template_id
+       where c.approved = 1
+         and (t.subject like '%Link%' or t.body like '%Link%')
+         and (
+           exists (
+             select 1 from campaign_deliveries d
+             join contacts p on p.id = d.recipient_id
+             where d.campaign_id = c.id and p.do_not_email = 0 and d.status in ('pending', 'retry_scheduled')
+           )
+           or (
+             (c.source = 'course_default' or not exists (select 1 from campaign_deliveries d where d.campaign_id = c.id))
+             and exists (
+               select 1 from enrollments e
+               join contacts p on p.id = e.contact_id
+               where e.class_session_id = c.class_session_id and p.do_not_email = 0
+                 and not exists (select 1 from campaign_deliveries d where d.campaign_id = c.id and d.recipient_id = p.id)
+             )
+           )
+         )
+       order by c.scheduled_for asc`
+    )
+    .all()
+    .map((row) => ({
+      id: rowString((row as Row).id),
+      name: rowString((row as Row).name),
+      scheduledFor: rowString((row as Row).scheduled_for),
+      subject: rowString((row as Row).subject),
+      body: rowString((row as Row).body)
+    }));
+}
+
 export function getNextReadyScheduledEmail(db: DatabaseSync, nowIso: string) {
   const row = db
     .prepare(

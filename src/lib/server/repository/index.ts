@@ -52,6 +52,7 @@ import {
   listCampaignsPage,
   listCampaignsForClassSession,
   listReadyScheduledEmailsDue,
+  listUnsentReadyScheduledEmailsWithLinks,
   listDeliveries,
   listPendingDeliveries,
   markAcceptedAttemptAuditIncomplete,
@@ -456,6 +457,10 @@ export class AppRepository {
 
   countReadyScheduledEmailsDue(nowIso: string) {
     return countReadyScheduledEmailsDue(this.db, nowIso);
+  }
+
+  listUnsentReadyScheduledEmailsWithLinks() {
+    return listUnsentReadyScheduledEmailsWithLinks(this.db);
   }
 
   listReadyScheduledEmailsDue(nowIso: string, input?: { limit?: number }) {

@@ -10,6 +10,8 @@ import {
   settingKeyForAgentPermission,
   type AgentPermissions
 } from './agent/permissions';
+import { listSavedLinks } from './saved-links';
+import type { SavedLink } from '../shared/saved-links';
 import { defaultVocabulary, normalizeVocabulary, type VocabularyLabels } from './agent/vocabulary';
 
 export interface AppSettings {
@@ -51,6 +53,7 @@ export interface AppSettings {
   agentEnabled: boolean;
   agentPermissions: AgentPermissions;
   vocabulary: VocabularyLabels;
+  savedLinks: SavedLink[];
 }
 
 export function getSettings(): AppSettings {
@@ -99,6 +102,7 @@ export function getSettings(): AppSettings {
         ])
       )
     ),
+    savedLinks: listSavedLinks(repo),
     vocabulary: normalizeVocabulary({
       courseTypeLabel: repo.getSetting('vocabulary.courseTypeLabel') || defaultVocabulary.courseTypeLabel,
       courseTypePluralLabel: repo.getSetting('vocabulary.courseTypePluralLabel') || defaultVocabulary.courseTypePluralLabel,

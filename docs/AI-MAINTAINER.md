@@ -52,6 +52,8 @@ Keep route-specific form actions in the owning `+page.server.ts`. Move code into
   inbox replies back to app-sent communications.
 - `src/lib/server/settings.ts` owns settings reads and grouped settings persistence.
 - `src/lib/server/microsoft-oauth.ts` owns Microsoft authorization URLs, callback token exchange, refresh token storage, and SMTP access tokens.
+- `src/lib/server/saved-links.ts` owns saved web addresses, their placeholders, and the list of held scheduled emails.
+- `src/lib/server/email-draft-prompt.ts` owns the AI email drafting instructions.
 - `src/lib/server/llm.ts` owns optional AI calls and parsing of model responses.
 - `src/lib/server/roster-import.ts` owns CSV/image roster extraction and contact/class import behavior.
 - `src/lib/server/direct-email.ts` owns direct email preview tokens and direct-send behavior.

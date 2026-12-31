@@ -96,6 +96,13 @@
     };
   }
 
+  function clearAfterAdd({ formElement }: { formElement: HTMLFormElement }) {
+    return async ({ result, update }: { result: { type: string }; update: () => Promise<void> }) => {
+      if (result.type === 'redirect') formElement.reset();
+      await update();
+    };
+  }
+
   function applyImapPreset(provider: 'gmail' | 'fastmail' | 'outlook' | 'proton-bridge') {
     replySyncMode = 'imap';
     replySyncTls = provider !== 'proton-bridge';
@@ -108,7 +115,7 @@
   }
 
   function noticeClass(message: string) {
-    return message.includes('accepted') || message.includes('connected') || message.includes('saved') || message.includes('updated') || message.includes('removed')
+    return message.includes('accepted') || message.includes('connected') || message.includes('saved') || message.includes('updated') || message.includes(' added') || message.includes('removed')
       ? 'success spaced'
       : 'error spaced';
   }
@@ -152,7 +159,7 @@
       </div>
     </div>
     <p class="body-copy">Remote access is provider-neutral. Use these settings with Cloudflare Tunnel, Tailscale, or another reverse proxy after setting a strong app secret and admin password.</p>
-    {#if form?.message || data.message}<p class={noticeClass(form?.message || data.message)}>{form?.message || data.message}</p>{/if}
+    {#if form?.message || data.message}<p class={form && 'error' in form && form.error ? 'error spaced' : noticeClass(form?.message || data.message)}>{form?.message || data.message}</p>{/if}
     {#if busyMessage}<BusyOverlay message={busyMessage} />{/if}
     <label class="settings-search">
       Search settings
@@ -741,6 +748,34 @@
           <button type="submit">Save agent permissions</button>
         </form>
       </details>
+    {/if}
+
+    {#if sectionMatches('Saved links', ['web address url form medical waiver template email'])}
+    <details class="settings-section settings-panel wide" open={sectionOpen('saved-links')}>
+      <summary>Saved links</summary>
+      <div class="panel-form">
+        <p class="help-text">Save a web address once and use it in any email. When it changes, update it here and every unsent email uses the new one.</p>
+        {#if data.returnTo}<p><a class="button-link" href={data.returnTo}>Back</a></p>{/if}
+        <form method="POST" action="?/createSavedLink" class="inline-edit-form add-row" {@attach enhance(clearAfterAdd)}>
+          {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
+          <label>New link name<input name="name" placeholder="Medical form" required /></label>
+          <label>Web address<input name="url" type="url" placeholder="https://" required /></label>
+          <button type="submit">Add link</button>
+        </form>
+        {#each data.settings.savedLinks as link (link.token)}
+          <form method="POST" action="?/updateSavedLink" class="inline-edit-form" {@attach enhance(() => preserveFormState('Saving link...'))}>
+            {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
+            <input type="hidden" name="token" value={link.token} />
+            <label>Name<input name="name" value={link.name} required /></label>
+            <label>Web address<input name="url" type="url" value={link.url} required /></label>
+            <div class="button-row">
+              <button type="submit">Save</button>
+              <button class="danger" type="submit" formaction="?/deleteSavedLink" formnovalidate>Delete</button>
+            </div>
+          </form>
+        {/each}
+      </div>
+    </details>
     {/if}
 
     {#if sectionMatches('Vocabulary', ['labels course class student instructor participant workshop terminology'])}

@@ -1,5 +1,6 @@
 import type { AppRepository, TemplateInput } from '../../repository';
 import { getSettings, type AppSettings } from '../../settings';
+import { assertTemplateFieldsExist } from '../../saved-links';
 import { agentError, agentOk } from '../envelope';
 import type { AgentEnvelope } from '../envelope';
 
@@ -69,6 +70,7 @@ export function createTemplateTool(repo: AppRepository, input: TemplateInput, se
   const { settings, denied } = requireEditAccess(settingsOverride);
   if (denied) return denied;
   return withRepositoryEnvelope(settings, () => {
+    assertTemplateFieldsExist(repo, input);
     const template = repo.createTemplate(input);
     return agentOk({ template }, { labels: settings.vocabulary, nextActions: ['list_templates', 'update_template'] });
   });
@@ -78,6 +80,7 @@ export function updateTemplateTool(repo: AppRepository, id: string, input: Templ
   const { settings, denied } = requireEditAccess(settingsOverride);
   if (denied) return denied;
   return withRepositoryEnvelope(settings, () => {
+    assertTemplateFieldsExist(repo, input);
     const template = repo.updateTemplate(id, input);
     return agentOk({ template }, { labels: settings.vocabulary, nextActions: ['list_templates'] });
   });

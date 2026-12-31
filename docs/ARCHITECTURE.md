@@ -147,6 +147,17 @@ Rendering is intentionally simple:
 - Preview reports missing variables before sending.
 - Conditional template logic is not supported yet.
 
+Saved links are web addresses the instructor stores once in Settings, in the
+`links.saved` setting. Each has a fixed placeholder ending in `Link`, such as
+`{{waiverFormLink}}`, that does not change when the link is renamed. Values are
+read at preview and send time, so an updated address applies to every unsent
+email. A link cannot be deleted while a template uses it, and a template cannot
+be saved with a placeholder that is neither a template field nor a saved link.
+
+Previews show one recipient at a time through `src/lib/EmailPreview.svelte`,
+with problems from all recipients listed first. The preview adds the signature
+for display only, because the mailer adds it when sending.
+
 Keep rendering deterministic. Do not add AI behavior or network calls to template rendering.
 
 ## Background Scheduler
@@ -163,6 +174,12 @@ A scheduled email is eligible only when:
 - The delivery is a pending first attempt, or a retry-scheduled transient
   failure whose next retry time is due and whose attempt count is still under
   the automatic retry limit.
+
+A due scheduled email whose template uses a saved link that does not exist is
+held. The scheduler skips it before claiming a delivery, so no attempt is used,
+and sends it on the next run after the link is saved. Held emails with unsent
+recipients appear on the dashboard and the scheduled email page. Other blank
+template fields do not hold an email.
 
 If the app process is not running, scheduled emails cannot send. This is expected for a local app.
 
@@ -225,6 +242,12 @@ listener so a failed background connection cannot terminate the Node process.
 AI assistance is optional and must remain optional.
 
 The app expects an OpenAI-compatible chat completions endpoint. AI can draft template text, but it must not mark scheduled emails ready, schedule emails, or send email.
+
+The drafting instructions live in `src/lib/server/email-draft-prompt.ts`. They
+list only the placeholders the email can fill in: class templates get class
+fields, and direct emails get recipient fields. Saved links are offered by name
+and placeholder, never by address. A draft that uses any other placeholder is
+rejected with a visible error.
 
 Do not make the app depend on a remote AI service for core workflows.
 

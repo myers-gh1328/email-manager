@@ -4,6 +4,8 @@ import { errorText, formText, required } from '#lib/server/form-utils.js';
 import { suggestTemplate } from '#lib/server/llm.js';
 import { loadTemplatesData } from '#lib/server/page-data.js';
 import { localReturnTo, returnAfterCreate } from '#lib/server/return-to.js';
+import { assertTemplateFieldsExist } from '#lib/server/saved-links.js';
+import { getSettings } from '#lib/server/settings.js';
 
 export const load = ({ url }) => {
   const data = loadTemplatesData({
@@ -25,20 +27,24 @@ export const load = ({ url }) => {
 export const actions = {
   createTemplate: async ({ request }) => {
     const form = await request.formData();
-    repo.createTemplate({
-      name: required(form, 'name'),
-      subject: required(form, 'subject'),
-      body: required(form, 'body')
-    });
+    const input = templateInput(form);
+    try {
+      assertTemplateFieldsExist(repo, input);
+    } catch (error) {
+      return fail(400, { message: errorText(error), draft: submittedDraft(form) });
+    }
+    repo.createTemplate(input);
     return returnAfterCreate(form, 'Template saved.');
   },
   updateTemplate: async ({ request }) => {
     const form = await request.formData();
-    repo.updateTemplate(required(form, 'templateId'), {
-      name: required(form, 'name'),
-      subject: required(form, 'subject'),
-      body: required(form, 'body')
-    });
+    const input = templateInput(form);
+    try {
+      assertTemplateFieldsExist(repo, input);
+    } catch (error) {
+      return fail(400, { message: errorText(error), draft: submittedDraft(form) });
+    }
+    repo.updateTemplate(required(form, 'templateId'), input);
     throw redirect(303, templateActionReturn(form, 'Template updated.', required(form, 'templateId')));
   },
   deleteTemplate: async ({ request }) => {
@@ -57,7 +63,7 @@ export const actions = {
       const currentName = formText(form.get('name')).trim();
       const currentSubject = formText(form.get('subject')).trim();
       const currentBody = formText(form.get('body')).trim();
-      const draft = await suggestTemplate(required(form, 'prompt'), {
+      const draft = await suggestTemplate(required(form, 'prompt'), { kind: 'class_template', savedLinks: getSettings().savedLinks }, {
         subject: currentSubject,
         body: currentBody
       });
@@ -70,10 +76,25 @@ export const actions = {
         }
       };
     } catch (error) {
-      return fail(400, { message: errorText(error) });
+      return fail(400, { message: errorText(error), draft: submittedDraft(form) });
     }
   }
 };
+
+/** Hands the typed text back, so a refused save or failed AI draft never loses it. */
+function submittedDraft(form: FormData) {
+  const draft = {
+    templateId: formText(form.get('templateId')),
+    name: formText(form.get('name')),
+    subject: formText(form.get('subject')),
+    body: formText(form.get('body'))
+  };
+  return draft.name || draft.subject || draft.body ? draft : undefined;
+}
+
+function templateInput(form: FormData) {
+  return { name: required(form, 'name'), subject: required(form, 'subject'), body: required(form, 'body') };
+}
 
 function templateActionReturn(form: FormData, message: string, templateId = '') {
   const params = new URLSearchParams();

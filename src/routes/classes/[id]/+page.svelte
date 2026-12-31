@@ -3,6 +3,7 @@
 	  import { enhance } from '$app/forms';
 	  import BusyOverlay from '#lib/BusyOverlay.svelte';
 	  import ContactMultiSelect from '#lib/ContactMultiSelect.svelte';
+	  import EmailPreview from '#lib/EmailPreview.svelte';
 	  import SearchSelect from '#lib/SearchSelect.svelte';
 	  import { formatClassSchedule, formatDateTime, purposeLabel, scheduledEmailSendSummary, scheduledEmailStatusLabel, timingLabel } from '#lib/shared/format.js';
 
@@ -313,19 +314,7 @@
       <section class="panel-form">
         <h3>Scheduled email preview</h3>
         <p class="body-copy">Will create one scheduled email for this class. Each student gets their own message.</p>
-        <div class="list">
-          {#each form.previews as preview}
-            <article class="row-card tall">
-              <div>
-                <strong>{preview.contact.firstName} {preview.contact.lastName}</strong>
-                <p>{preview.subject}</p>
-                <p>{preview.body}</p>
-                {#if preview.missing.length}<p class="error">Missing template fields: {preview.missing.join(', ')}</p>{/if}
-                {#if preview.skipped}<p class="error">Skipped because: {preview.reason}</p>{/if}
-              </div>
-            </article>
-          {/each}
-        </div>
+        <EmailPreview previews={form.previews} signature={data.settings.emailSignature} />
         <form method="POST" action="?/scheduleClassEmail" class="inline-edit-form" {@attach enhance()}>
           {#if form?.returnTo}<input name="returnTo" type="hidden" value={form.returnTo} />{/if}
           {#if form?.search}<input name="search" type="hidden" value={form.search} />{/if}

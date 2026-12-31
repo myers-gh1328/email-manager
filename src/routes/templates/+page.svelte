@@ -3,6 +3,7 @@
 	  import { enhance } from '$app/forms';
 	  import BusyOverlay from '#lib/BusyOverlay.svelte';
 	  import EmailBodyEditor from '#lib/EmailBodyEditor.svelte';
+	  import { savedLinkFields } from '#lib/shared/saved-links.js';
 	  import { classTemplateTokens, tokenFields } from '#lib/shared/template-fields.js';
 
 	  let { data, form } = $props();
@@ -14,7 +15,11 @@
 	  let templateListReturnTo = $derived(templatesPageHref(currentTemplatesPage));
 	  let templatesClearHref = $derived(data.returnTo ? `/templates?returnTo=${encodeURIComponent(data.returnTo)}` : '/templates');
 	  let templateWorkflowReturnTo = $derived(data.returnTo || templateListReturnTo);
-	  const variableFields = tokenFields(classTemplateTokens);
+	  let variableFields = $derived([...tokenFields(classTemplateTokens), ...savedLinkFields(data.settings.savedLinks)]);
+
+  // Keeps the open form and its text when saving is refused.
+  let returnToQuery = $derived(data.returnTo ? `returnTo=${encodeURIComponent(data.returnTo)}&` : '');
+  let addLinkHref = $derived(`/settings?section=saved-links&returnTo=${encodeURIComponent(templateWorkflowReturnTo)}`);
 
   function confirmDelete() {
     return confirm('Delete this template? This cannot be undone.');
@@ -56,10 +61,11 @@
     </div>
     <div class="action-row">
       <a class={['button-link', { active: data.action === 'create' }]} href={`/templates?action=create&returnTo=${encodeURIComponent(templateListReturnTo)}`}>Create template</a>
+      <a class="button-link" href={addLinkHref}>Saved links</a>
       <a class={['button-link', { active: data.action === 'ai' }]} href={`/templates?action=ai&returnTo=${encodeURIComponent(templateListReturnTo)}`}>AI draft</a>
     </div>
     {#if form?.message || data.actionMessage}
-      <p class={form?.message?.includes('cannot') ? 'error spaced' : 'success spaced'}>{form?.message || data.actionMessage}</p>
+      <p class={form?.message ? 'error spaced' : 'success spaced'}>{form?.message || data.actionMessage}</p>
     {/if}
     <form class="inline-filters" method="GET" action="/templates">
       {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
@@ -103,7 +109,7 @@
       {#if drafting}
         <BusyOverlay message="Drafting template..." />
       {/if}
-      <form method="POST" action="?/updateTemplate" class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
+      <form method="POST" action={`?templateId=${data.selectedTemplate.id}&${returnToQuery}/updateTemplate`} class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
         <h3>Edit template</h3>
         {#if data.returnTo}<input name="returnTo" type="hidden" value={data.returnTo} />{/if}
         {#if templatesSearch}<input name="search" type="hidden" value={templatesSearch} />{/if}
@@ -115,7 +121,7 @@
         <label>AI instruction<textarea name="prompt" rows="3" placeholder="Make this shorter, warmer, and include the class start time."></textarea></label>
         <div class="button-row">
           <button type="submit">Update template</button>
-          <button class="secondary" type="submit" formaction="?/aiDraft" formnovalidate disabled={!data.settings.aiEnabled || drafting}>
+          <button class="secondary" type="submit" formaction={`?action=ai&${returnToQuery}/aiDraft`} formnovalidate disabled={!data.settings.aiEnabled || drafting}>
             {#if drafting}<span class="button-spinner" aria-hidden="true"></span>{/if}
             Reprompt AI
           </button>
@@ -128,7 +134,7 @@
       {#if drafting}
         <BusyOverlay message="Drafting template..." />
       {/if}
-      <form method="POST" action="?/createTemplate" class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
+      <form method="POST" action={`?action=create&${returnToQuery}/createTemplate`} class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
         <h3>Create template</h3>
         {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}
         <label>Name<input name="name" placeholder="Welcome email" required /></label>
@@ -137,7 +143,7 @@
         <label>AI instruction<textarea name="prompt" rows="3" placeholder="Draft a friendly welcome email for an upcoming class."></textarea></label>
         <div class="button-row">
           <button type="submit">Save template</button>
-          <button class="secondary" type="submit" formaction="?action=create&/aiDraft" formnovalidate disabled={!data.settings.aiEnabled || drafting}>
+          <button class="secondary" type="submit" formaction={`?action=ai&${returnToQuery}/aiDraft`} formnovalidate disabled={!data.settings.aiEnabled || drafting}>
             {#if drafting}<span class="button-spinner" aria-hidden="true"></span>{/if}
             Draft with AI
           </button>
@@ -149,17 +155,16 @@
       {#if drafting}
         <BusyOverlay message="Drafting template..." />
       {/if}
-      <form method="POST" action="?action=ai&/aiDraft" class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
+      <form method="POST" action={`?action=ai&${returnToQuery}/aiDraft`} class="panel-form" data-local-busy {@attach enhance(draftWithAi)}>
         <h3>AI drafting</h3>
         <label>Prompt<textarea bind:value={aiPrompt} name="prompt" rows="3" placeholder="Write a friendly reminder for tomorrow's pool session."></textarea></label>
         <button type="submit" disabled={!data.settings.aiEnabled || drafting || !aiPrompt.trim()}>
           {#if drafting}<span class="button-spinner" aria-hidden="true"></span>{/if}
           {drafting ? 'Drafting with AI' : 'Draft with AI'}
         </button>
-        {#if form?.message}<p class="error">{form.message}</p>{/if}
       </form>
       {#if form?.draft}
-        <form method="POST" action={form.draft.templateId ? '?/updateTemplate' : '?/createTemplate'} class="panel-form draft-result" {@attach enhance(draftWithAi)}>
+        <form method="POST" action={`?action=ai&${returnToQuery}/${form.draft.templateId ? 'updateTemplate' : 'createTemplate'}`} class="panel-form draft-result" {@attach enhance(draftWithAi)}>
           <h3>Edit AI draft</h3>
           {#if form.draft.templateId}<input name="templateId" type="hidden" value={form.draft.templateId} />{/if}
           {#if data.returnTo}<input type="hidden" name="returnTo" value={data.returnTo} />{/if}

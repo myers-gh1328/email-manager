@@ -43,8 +43,14 @@
     </div>
 
     <h3>Attention needed</h3>
-    {#if !data.schedulerStatus.ready || (data.remoteStatus.enabled && !data.remoteStatus.ready)}
+    {#if data.heldScheduledEmails.length || !data.schedulerStatus.ready || (data.remoteStatus.enabled && !data.remoteStatus.ready)}
       <div class="list">
+        {#each data.heldScheduledEmails as held}
+          <a class="row-card" href={`/scheduled-emails/${held.id}?returnTo=${encodeURIComponent(dashboardReturnTo)}`}>
+            <strong>{held.name} is on hold</strong>
+            <p>It uses a link that is not saved: {held.missingLinks.join(', ')}</p>
+          </a>
+        {/each}
         {#each data.schedulerStatus.blockedReasons as reason}
           <a class="row-card" href="/settings">
             <strong>Email sending needs setup</strong>

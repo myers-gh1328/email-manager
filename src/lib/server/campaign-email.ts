@@ -2,6 +2,8 @@ import { createHmac } from 'node:crypto';
 import type { AppRepository } from './repository';
 import { getAppSecret } from './app-secret';
 import { variablesFor } from './form-utils';
+import { savedLinkVariables } from '../shared/saved-links';
+import { listSavedLinks } from './saved-links';
 import { findMissingVariables, renderTemplate } from '../shared/template';
 
 export interface CampaignEmailPreview {
@@ -21,8 +23,9 @@ export function buildCampaignEmailPreviews(
 ): CampaignEmailPreview[] {
   const classSession = repo.getClassSession(classSessionId);
   const template = repo.getTemplate(templateId);
+  const links = savedLinkVariables(listSavedLinks(repo));
   return repo.listEnrollments(classSessionId).map((contact) => {
-    const vars = variablesFor(contact, classSession, instructorName);
+    const vars = { ...links, ...variablesFor(contact, classSession, instructorName) };
     return {
       contact,
       subject: renderTemplate(template.subject, vars),

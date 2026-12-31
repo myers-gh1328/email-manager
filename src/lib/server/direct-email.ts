@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
-import { findMissingVariables, renderTemplate } from '../shared/template';
+import { savedLinkVariables, type SavedLink } from '../shared/saved-links';
+import { findMissingVariables, listTemplateVariables, renderTemplate } from '../shared/template';
 import { getAppSecret } from './app-secret';
 import { assertOutboundBatchAllowed, paceOutboundAttempt, reserveOutboundAttempt } from './outbound-gate';
 import { classifyOutboundFailure } from './outbound-errors';
@@ -48,6 +49,7 @@ export interface DirectEmailInput {
   subject: string;
   body: string;
   instructorName: string;
+  savedLinks?: SavedLink[];
   previewToken?: string;
   settings?: Pick<
     AppSettings,
@@ -79,7 +81,7 @@ export function previewDirectEmail(repo: DirectEmailRepository, input: DirectEma
   const uniqueContactIds = [...new Set(input.contactIds)];
   return uniqueContactIds.map((contactId) => {
     const contact = repo.getContact(contactId);
-    const variables = variablesForContact(contact, input.instructorName);
+    const variables = { ...savedLinkVariables(input.savedLinks ?? []), ...variablesForContact(contact, input.instructorName) };
     return {
       contact,
       subject: renderTemplate(input.subject, variables),
@@ -89,11 +91,14 @@ export function previewDirectEmail(repo: DirectEmailRepository, input: DirectEma
   });
 }
 
-export function directEmailPreviewToken(input: Pick<DirectEmailInput, 'contactIds' | 'subject' | 'body'>) {
+export function directEmailPreviewToken(input: Pick<DirectEmailInput, 'contactIds' | 'subject' | 'body' | 'savedLinks'>) {
+  const used = new Set(listTemplateVariables(`${input.subject}\n${input.body}`));
+  const links = (input.savedLinks ?? []).filter((link) => used.has(link.token)).map((link) => [link.token, link.url]);
   return signedPreviewToken({
     contactIds: [...new Set(input.contactIds)].sort((left, right) => left.localeCompare(right)),
     subject: input.subject,
-    body: input.body
+    body: input.body,
+    ...(links.length ? { links } : {})
   });
 }
 

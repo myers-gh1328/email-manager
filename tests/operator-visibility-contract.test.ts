@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest';
 const architecture = readFileSync('docs/ARCHITECTURE.md', 'utf8');
 const maintainerGuide = readFileSync('docs/AI-MAINTAINER.md', 'utf8');
 const agentDevEnv = readFileSync('docs/AGENT-DEV-ENV.md', 'utf8');
+const emailPreview = readFileSync('src/lib/EmailPreview.svelte', 'utf8');
 const agentInstructions = readFileSync('AGENTS.md', 'utf8');
 
 describe('operator visibility contract', () => {
@@ -308,8 +309,9 @@ describe('operator visibility contract', () => {
     expect(classDetail).toContain('<h3>Create scheduled email</h3>');
     expect(classDetail).toContain('Preview student emails');
     expect(classDetail).toContain('<h3>Scheduled email preview</h3>');
-    expect(classDetail).toContain('Missing template fields: {preview.missing.join');
-    expect(classDetail).toContain('Skipped because: {preview.reason}');
+    expect(classDetail).toContain('<EmailPreview previews={form.previews} signature={data.settings.emailSignature} />');
+    expect(emailPreview).toContain('Missing template fields: {preview.missing.join');
+    expect(emailPreview).toContain('Skipped because: {preview.reason}');
     expect(classDetail).not.toContain('Missing: {preview.missing.join');
     expect(classDetail).not.toContain('Skipped: {preview.reason}');
     expect(classDetail).toContain('Will create one scheduled email for this class. Each student gets their own message.');
@@ -562,8 +564,9 @@ describe('operator visibility contract', () => {
     expect(scheduledEmails).not.toContain('Preview personalization');
     expect(scheduledEmails).toContain('<h3>Scheduled email preview</h3>');
     expect(scheduledEmails).toContain('Will create one scheduled email for the selected class. Each student gets their own message.');
-    expect(scheduledEmails).toContain('Missing template fields: {preview.missing.join');
-    expect(scheduledEmails).toContain('Skipped because: {preview.reason}');
+    expect(scheduledEmails).toContain('<EmailPreview previews={form.previews} signature={data.settings.emailSignature} />');
+    expect(emailPreview).toContain('Missing template fields: {preview.missing.join');
+    expect(emailPreview).toContain('Skipped because: {preview.reason}');
     expect(scheduledEmails).not.toContain('Missing: {preview.missing.join');
     expect(scheduledEmails).not.toContain('Skipped: {preview.reason}');
     expect(scheduledEmails).toContain('<h3>Create scheduled email</h3>');
@@ -904,7 +907,8 @@ describe('operator visibility contract', () => {
     expect(pageData).toContain('selectedReplyStatus');
     expect(newEmail).toContain('data.prefillSubject');
     expect(newEmail).toContain('data.prefillBody');
-    expect(newEmail).toContain('Missing template fields: {preview.missing.join');
+    expect(newEmail).toContain('<EmailPreview previews={form.previews} signature={data.settings.emailSignature} />');
+    expect(emailPreview).toContain('Missing template fields: {preview.missing.join');
     expect(newEmail).not.toContain('Missing: {preview.missing.join');
     expect(newEmail).not.toContain('<section class="band two-column">');
   });
