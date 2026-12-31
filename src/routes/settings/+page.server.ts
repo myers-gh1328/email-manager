@@ -17,6 +17,7 @@ import { assertOutboundBatchAllowed } from '#lib/server/outbound-gate.js';
 import { OutboundGateError } from '#lib/server/outbound-errors.js';
 import { loadSettingsData } from '#lib/server/page-data.js';
 import { localReturnTo, returnAfterCreate } from '#lib/server/return-to.js';
+import { createSavedLink, deleteSavedLink, updateSavedLink } from '#lib/server/saved-links.js';
 import {
   getSettings,
   updateAgentAccessSettings,
@@ -121,6 +122,15 @@ export const actions = {
     repo.updateLocation(required(form, 'locationId'), locationInput(form));
     throw redirect(303, settingsAppDataActionReturn(form, 'Location updated.'));
   },
+  createSavedLink: async ({ request }) => savedLinkAction(request, 'Saved link added.', (form) => {
+    createSavedLink(repo, { name: text(form, 'name'), url: text(form, 'url') });
+  }),
+  updateSavedLink: async ({ request }) => savedLinkAction(request, 'Saved link updated.', (form) => {
+    updateSavedLink(repo, required(form, 'token'), { name: text(form, 'name'), url: text(form, 'url') });
+  }),
+  deleteSavedLink: async ({ request }) => savedLinkAction(request, 'Saved link removed.', (form) => {
+    deleteSavedLink(repo, required(form, 'token'));
+  }),
   createChecklistItem: async ({ request }) => {
     const form = await request.formData();
     repo.createChecklistItem({ label: required(form, 'label') });
@@ -238,6 +248,19 @@ function locationInput(form: FormData) {
     meetingInstructions: text(form, 'meetingInstructions'),
     notes: text(form, 'notes')
   };
+}
+
+async function savedLinkAction(request: Request, message: string, change: (form: FormData) => void) {
+  const form = await request.formData();
+  try {
+    change(form);
+  } catch (error) {
+    return fail(400, { message: errorText(error), error: true });
+  }
+  const params = new URLSearchParams({ section: 'saved-links', message });
+  const returnTo = localReturnTo(text(form, 'returnTo'));
+  if (returnTo) params.set('returnTo', returnTo);
+  throw redirect(303, `/settings?${params.toString()}`);
 }
 
 function settingsAppDataActionReturn(form: FormData, message: string) {

@@ -62,6 +62,12 @@ describe('AI endpoint configuration', () => {
     expect(repo.getSetting('ai.apiKey')).toBe('');
   });
 
+  test('rejects a draft that uses a field the email cannot fill in', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(completion({ subject: 'Hi', body: 'See {{madeUp}}' })));
+
+    await expect(suggestTemplate('Write', { kind: 'direct_email', savedLinks: [] })).rejects.toThrow('{{madeUp}}');
+  });
+
   test('template drafting calls the configured endpoint with the automatic model', async () => {
     repo.setSetting('ai.baseUrl', 'http://legacy.example.test/v1');
     repo.setSetting('ai.model', 'legacy-model');
@@ -69,7 +75,7 @@ describe('AI endpoint configuration', () => {
     const fetchMock = vi.fn().mockResolvedValue(completion({ subject: 'Hi', body: 'Body' }));
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(suggestTemplate('Write a welcome email')).resolves.toEqual({ subject: 'Hi', body: 'Body' });
+    await expect(suggestTemplate('Write a welcome email', { kind: 'class_template', savedLinks: [] })).resolves.toEqual({ subject: 'Hi', body: 'Body' });
 
     expect(AI_MODEL).toBe('auto');
     const [url, init] = fetchMock.mock.calls[0];
@@ -95,7 +101,7 @@ describe('AI endpoint configuration', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(suggestTemplate('Write a welcome email')).rejects.toThrow('no AI endpoint is configured');
+    await expect(suggestTemplate('Write a welcome email', { kind: 'class_template', savedLinks: [] })).rejects.toThrow('no AI endpoint is configured');
     await expect(extractRosterFromImage('data:image/png;base64,abc')).rejects.toThrow('configured AI endpoint');
     expect(fetchMock).not.toHaveBeenCalled();
   });

@@ -23,14 +23,16 @@ export const actions = {
     if (!contactIds.length) return fail(400, { error: true, message: 'Choose at least one recipient.' });
 
     const content = directEmailContent(form);
+    const { instructorName, savedLinks } = getSettings();
     return {
       previews: previewDirectEmail(repo, {
         contactIds,
         subject: content.subject,
         body: content.body,
-        instructorName: getSettings().instructorName
+        instructorName,
+        savedLinks
       }),
-      previewToken: directEmailPreviewToken({ contactIds, subject: content.subject, body: content.body }),
+      previewToken: directEmailPreviewToken({ contactIds, subject: content.subject, body: content.body, savedLinks }),
       selectedContactIds: contactIds,
       selectedTemplateId: content.templateId,
       subject: content.subject,
@@ -54,6 +56,7 @@ export const actions = {
         subject: content.subject,
         body: content.body,
         instructorName: settings.instructorName,
+        savedLinks: settings.savedLinks,
         previewToken,
         settings,
         surface: 'direct_email'
@@ -89,7 +92,7 @@ export const actions = {
   aiDraftDirectEmail: async ({ request }) => {
     const form = await request.formData();
     try {
-      const draft = await suggestTemplate(required(form, 'prompt'), {
+      const draft = await suggestTemplate(required(form, 'prompt'), { kind: 'direct_email', savedLinks: getSettings().savedLinks }, {
         subject: text(form, 'subject'),
         body: text(form, 'body')
       });

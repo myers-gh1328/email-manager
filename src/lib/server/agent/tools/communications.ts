@@ -84,7 +84,7 @@ export async function commitDirectEmailTool(repo: AppRepository, input: CommitDi
     return agentError('approval_required', 'Exact confirmation text is required.', { approvalId: input.approvalId }, { labels: settings.vocabulary });
   }
   const operation = JSON.parse(approval.operationJson) as StoredDirectEmailOperation;
-  const currentSnapshot = directEmailReviewSnapshot(previewDirectEmail(repo, operation));
+  const currentSnapshot = directEmailReviewSnapshot(previewDirectEmail(repo, { ...operation, savedLinks: settings.savedLinks }));
   if (!sameJson(operation.reviewSnapshot, currentSnapshot)) {
     return agentError(
       'approval_changed',
@@ -97,7 +97,8 @@ export async function commitDirectEmailTool(repo: AppRepository, input: CommitDi
   return commitPreparedApproval(repo, input.approvalId, input.confirmationText, async () => {
     const sendInput = {
       ...operation,
-      previewToken: directEmailPreviewToken(operation),
+      savedLinks: settings.savedLinks,
+      previewToken: directEmailPreviewToken({ ...operation, savedLinks: settings.savedLinks }),
       settings,
       surface: 'mcp_direct_email' as const
     };
@@ -115,6 +116,7 @@ function normalizeDirectEmailInput(input: DirectEmailInput, settings: AppSetting
     subject: input.subject,
     body: input.body,
     instructorName: input.instructorName || settings.instructorName,
+    savedLinks: settings.savedLinks,
     previewToken: input.previewToken
   };
 }

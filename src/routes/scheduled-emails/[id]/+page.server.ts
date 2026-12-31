@@ -5,6 +5,7 @@ import { buildCampaignEmailPreviews, hasMissingVariables, normalizeDateTimeLocal
 import { withReadyToSend } from '#lib/server/page-data.js';
 import { localReturnTo } from '#lib/server/return-to.js';
 import { getSettings } from '#lib/server/settings.js';
+import { listHeldScheduledEmails } from '#lib/server/saved-links.js';
 
 export const load = ({ params, url }) => {
   const page = Math.max(Number(url.searchParams.get('page') ?? '1'), 1);
@@ -16,6 +17,7 @@ export const load = ({ params, url }) => {
   return {
     ...detail,
     campaign: withReadyToSend(detail.campaign),
+    missingLinks: listHeldScheduledEmails(repo).find((held) => held.id === params.id)?.missingLinks ?? [],
     scheduledForInput: normalizeDateTimeLocal(detail.campaign.scheduledFor),
     returnTo: localReturnTo(url.searchParams.get('returnTo') ?? ''),
     actionMessage: url.searchParams.get('message') ?? ''

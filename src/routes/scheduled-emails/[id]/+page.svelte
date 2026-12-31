@@ -68,6 +68,12 @@
         <dd>{formatDateTime(data.campaign.scheduledFor)}</dd>
       </div>
     </dl>
+    {#if data.missingLinks.length}
+      <p class="error spaced">
+        On hold: this email uses a link that is not saved ({data.missingLinks.join(', ')}).
+        <a href={`/settings?section=saved-links&returnTo=${encodeURIComponent(scheduledEmailDetailReturnTo)}`}>Open Saved links</a>
+      </p>
+    {/if}
     {#if form?.message || data.actionMessage}
       <p class={form?.error || form?.message?.includes('cannot') ? 'error spaced' : 'success spaced'}>{form?.message || data.actionMessage}</p>
     {/if}

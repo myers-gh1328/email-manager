@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { applySignature, textToEmailHtml } from '../src/lib/server/mailer';
+import { textToEmailHtml } from '../src/lib/server/mailer';
+import { applySignature } from '../src/lib/shared/signature';
 
 describe('mailer formatting', () => {
   test('appends a plain signature before generating email html', () => {

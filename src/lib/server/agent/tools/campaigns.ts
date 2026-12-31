@@ -1,6 +1,7 @@
 import type { AppRepository } from '../../repository';
 import { sendOutboundEmail } from '../../mailer';
 import { sendDueCampaignsWithDependencies } from '../../send-due-campaigns';
+import { listHeldScheduledEmails } from '../../saved-links';
 import { getSettings, type AppSettings } from '../../settings';
 import { commitPreparedApproval, prepareAgentApproval } from '../approvals';
 import { agentError, agentOk } from '../envelope';
@@ -20,6 +21,7 @@ export function prepareSendDueCampaignsTool(repo: AppRepository, settingsOverrid
   const denied = requireAgentPermission(settings, 'prepareEmail');
   if (denied) return denied;
 
+  const heldScheduledEmails = listHeldScheduledEmails(repo);
   const dueScheduledEmails = dueScheduledEmailsReadyToSend(repo);
   const prepared = prepareAgentApproval(repo, {
     toolName: 'commit_send_due_campaigns',
@@ -32,6 +34,7 @@ export function prepareSendDueCampaignsTool(repo: AppRepository, settingsOverrid
         name: scheduledEmail.name,
         scheduledFor: scheduledEmail.scheduledFor
       })),
+      onHoldForMissingLinks: heldScheduledEmails.map((held) => ({ scheduledEmailId: held.id, name: held.name, missingLinks: held.missingLinks })),
       schedulerEnabled: settings.schedulerEnabled,
       emailTestModeEnabled: settings.emailTestModeEnabled
     },
@@ -83,7 +86,8 @@ export async function commitSendDueCampaignsTool(repo: AppRepository, input: Com
 }
 
 function dueScheduledEmailsReadyToSend(repo: AppRepository) {
-  return repo.listReadyScheduledEmailsDue(new Date().toISOString(), { limit: 100 });
+  const heldIds = new Set(listHeldScheduledEmails(repo).map((held) => held.id));
+  return repo.listReadyScheduledEmailsDue(new Date().toISOString(), { limit: 100 }).filter((scheduledEmail) => !heldIds.has(scheduledEmail.id));
 }
 
 function sameStringSet(left: string[], right: string[]) {

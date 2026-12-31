@@ -1,5 +1,6 @@
 import { repo } from './app';
 import { getAppSecretStatus } from './app-secret';
+import { listHeldScheduledEmails } from './saved-links';
 import { getSettings } from './settings';
 
 export function loadDashboardData() {
@@ -14,6 +15,7 @@ export function loadDashboardData() {
       nextReady: repo.getNextReadyScheduledEmail(nowIso)
     }),
     remoteStatus: remoteAccessStatus(settings),
+    heldScheduledEmails: listHeldScheduledEmails(repo),
     settings
   };
 }

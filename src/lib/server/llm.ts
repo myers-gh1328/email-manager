@@ -1,3 +1,4 @@
+import { emailDraftSystemPrompt, unknownDraftPlaceholders, type EmailDraftContext } from './email-draft-prompt';
 import { aiBaseUrl, getSettings } from './settings';
 
 /**
@@ -55,6 +56,7 @@ const templateResponseFormat = {
 
 export async function suggestTemplate(
   prompt: string,
+  context: EmailDraftContext,
   current?: {
     subject?: string;
     body?: string;
@@ -74,8 +76,7 @@ export async function suggestTemplate(
       messages: [
         {
           role: 'system',
-          content:
-            'You help an instructor or training provider write concise, warm class communication emails. Return only the requested subject and body. Do not include a signoff, sender name, signature block, phone number, website, or invented contact details. The app appends the configured signature later. Use placeholders like {{firstName}}, {{courseName}}, {{classDateRange}}, {{classStartTime}}, and {{classLocation}} when helpful.'
+          content: emailDraftSystemPrompt(context)
         },
         {
           role: 'user',
@@ -85,13 +86,18 @@ export async function suggestTemplate(
         }
       ],
       response_format: templateResponseFormat,
-      temperature: 0.7
+      temperature: 0.4
     })
   });
 
   if (!response.ok) throw new Error(`AI endpoint returned ${response.status}`);
   const data = await response.json();
-  return parseTemplateResponse(String(data.choices?.[0]?.message?.content ?? '').trim());
+  const draft = parseTemplateResponse(String(data.choices?.[0]?.message?.content ?? '').trim());
+  const unknown = unknownDraftPlaceholders(draft, context);
+  if (unknown.length) {
+    throw new Error(`The AI draft used fields this email cannot fill in: ${unknown.map((name) => `{{${name}}}`).join(', ')}. Try drafting again.`);
+  }
+  return draft;
 }
 
 export async function extractRosterFromImage(imageDataUrl: string) {

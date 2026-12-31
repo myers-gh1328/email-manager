@@ -42,6 +42,7 @@ export function baseAppSettings(overrides: Partial<AppSettings> = {}): AppSettin
     agentEnabled: false,
     agentPermissions: defaultAgentPermissions,
     vocabulary: defaultVocabulary,
+    savedLinks: [],
     ...overrides
   };
 }

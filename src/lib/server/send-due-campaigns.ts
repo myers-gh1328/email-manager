@@ -1,15 +1,18 @@
+import { missingSavedLinkTokens, savedLinkVariables } from '../shared/saved-links';
 import { renderTemplate } from '../shared/template';
 import { variablesFor } from './form-utils';
 import { sendOutboundEmail } from './mailer';
 import { assertOutboundBatchAllowed, paceOutboundAttempt, reserveOutboundAttempt, type OutboundSurface } from './outbound-gate';
 import { classifyOutboundFailure } from './outbound-errors';
 import type { AppRepository } from './repository';
+import { listSavedLinks } from './saved-links';
 import type { AttemptSource } from './scheduler';
 import type { AppSettings } from './settings';
 
 export async function sendDueCampaignsWithDependencies(
   repository: Pick<
     AppRepository,
+    | 'getSetting'
     | 'listReadyScheduledEmailsDue'
     | 'getClassSession'
     | 'getTemplate'
@@ -50,10 +53,15 @@ export async function sendDueCampaignsWithDependencies(
     const template = repository.getTemplate(campaign.templateId);
     repository.ensurePendingDeliveries(campaign.id);
 
-    let delivery = claimNext(repository, campaign.id, surface);
-    while (delivery) {
+    for (;;) {
+      // Read links for every student, so a corrected address applies to the rest of a run.
+      const savedLinks = listSavedLinks(repository);
+      // Hold before claiming, so a missing link uses no attempts and the email sends once it is saved.
+      if (missingSavedLinkTokens(`${template.subject}\n${template.body}`, savedLinks).length) break;
+      const delivery = claimNext(repository, campaign.id, surface);
+      if (!delivery) break;
       const contact = repository.getContact(delivery.recipientId);
-      const variables = variablesFor(contact, classSession, settings.instructorName);
+      const variables = { ...savedLinkVariables(savedLinks), ...variablesFor(contact, classSession, settings.instructorName) };
       const subject = renderTemplate(template.subject, variables);
       const body = renderTemplate(template.body, variables);
       sent += await sendDelivery({
@@ -67,7 +75,6 @@ export async function sendDueCampaignsWithDependencies(
         sendEmail,
         gate: { surface, settings }
       });
-      delivery = claimNext(repository, campaign.id, surface);
     }
   }
 

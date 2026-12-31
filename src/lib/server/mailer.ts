@@ -1,3 +1,4 @@
+import { applySignature } from '../shared/signature';
 import nodemailer from 'nodemailer';
 import { randomUUID } from 'node:crypto';
 import { repo } from './app';
@@ -111,12 +112,6 @@ function normalizeAddress(value: string) {
 
 export async function testSmtpSettings(to: string) {
   return sendEmail(to, 'Training Communications Studio email test', 'Your SMTP settings are working.');
-}
-
-export function applySignature(text: string, signature: string) {
-  const trimmedSignature = signature.trim();
-  if (!trimmedSignature) return text;
-  return `${text.trimEnd()}\n\n${trimmedSignature}`;
 }
 
 export function textToEmailHtml(text: string) {
